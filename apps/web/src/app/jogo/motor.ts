@@ -1,6 +1,7 @@
 import type { Idioma, SpriteDef } from '@orbetelli-gg/data';
 import { AMBIENTE_PADRAO, TINTA, TINTA_CLIMA, type Ambiente } from './ambiente';
 import {
+  desenharBau,
   desenharEnfeite,
   desenharEpoca,
   desenharJanelasAcesas,
@@ -11,6 +12,7 @@ import {
 } from './predios';
 import {
   ALTURA,
+  BAU,
   ENFEITES,
   INICIO,
   LARGURA,
@@ -26,7 +28,8 @@ import {
 } from './mapa-dados';
 
 /** O que está ao alcance do jogador (para o aviso "Enter: entrar"). */
-export type Alvo = { tipo: 'lugar'; lugar: Lugar } | { tipo: 'npc'; npc: Npc } | null;
+export type Alvo = { tipo: 'lugar'; lugar: Lugar } | { tipo: 'npc'; npc: Npc } | { tipo: 'bau' } | null;
+export type EstadoBau = 'escondido' | 'fechado' | 'aberto';
 
 export interface OpcoesMotor {
   jogador: SpriteDef;
@@ -42,6 +45,8 @@ export interface OpcoesMotor {
   inicio?: { x: number; y: number } | null;
   /** Hora do dia, clima e época, lidos a cada quadro. */
   ambiente?: () => Ambiente;
+  /** Baú da recompensa final. */
+  bau?: () => EstadoBau;
 }
 
 interface Particula {
@@ -100,6 +105,10 @@ export class Motor {
     }
   }
 
+  private bau(): EstadoBau {
+    return this.opcoes.bau?.() ?? 'escondido';
+  }
+
   /** Posição atual do jogador (px do mundo). */
   posicao(): { x: number; y: number } {
     return { x: this.x, y: this.y };
@@ -155,12 +164,13 @@ export class Motor {
 
   private readonly teclaDown = (e: KeyboardEvent) => {
     const k = e.key.toLowerCase();
+    // Pausado = algum painel aberto: ele mesmo cuida das teclas (inclusive Esc).
+    if (this.pausado) return;
     if (k === 'escape') {
       e.preventDefault();
       this.opcoes.aoMenu();
       return;
     }
-    if (this.pausado) return;
     if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'w', 'a', 's', 'd'].includes(k)) {
       e.preventDefault();
       this.teclas.add(k);
@@ -273,6 +283,7 @@ export class Motor {
       if (this.ocupadoPorPredio(tx, ty)) return false;
       if (NPCS.some((n) => n.x === tx && n.y === ty)) return false;
       if (ENFEITES.some((e) => e.x === tx && e.y === ty)) return false;
+      if (this.bau() !== 'escondido' && tx === BAU.x && ty === BAU.y) return false;
     }
     return true;
   }
@@ -292,6 +303,7 @@ export class Motor {
       const p = porta(l);
       if (cx === p.x && (cy === p.y || cy === p.y + 1)) return { tipo: 'lugar', lugar: l };
     }
+    if (this.bau() !== 'escondido' && Math.abs(cx - BAU.x) <= 1 && Math.abs(cy - BAU.y) <= 1) return { tipo: 'bau' };
     for (const n of NPCS) {
       if (Math.abs(cx - n.x) <= 1 && Math.abs(cy - n.y) <= 1) return { tipo: 'npc', npc: n };
     }
@@ -303,6 +315,7 @@ export class Motor {
       const l = a.lugar;
       return { x: l.x * TILE, y: l.y * TILE, w: l.w * TILE, h: (l.h + 1) * TILE };
     }
+    if (a.tipo === 'bau') return { x: (BAU.x - 1) * TILE, y: (BAU.y - 1) * TILE, w: 3 * TILE, h: 3 * TILE };
     return { x: (a.npc.x - 1) * TILE, y: (a.npc.y - 1) * TILE, w: 3 * TILE, h: 3 * TILE };
   }
 
@@ -347,8 +360,12 @@ export class Motor {
     this.desenharAgua(agora);
     desenharEpoca(ctx, amb.estacao, LUGARES, agora);
     this.desenharFumaca(agora);
+    const estadoBau = this.bau();
     const atores = [
       ...NPCS.map((n) => ({ y: n.y * TILE, desenhar: () => this.desenharNpc(n, agora) })),
+      ...(estadoBau === 'escondido'
+        ? []
+        : [{ y: BAU.y * TILE, desenhar: () => desenharBau(ctx, BAU.x * TILE, BAU.y * TILE, estadoBau === 'aberto', agora) }]),
       { y: this.y + 4, desenhar: () => this.desenharJogador() },
     ].sort((a, b) => a.y - b.y);
     for (const a of atores) a.desenhar();
@@ -457,6 +474,9 @@ export class Motor {
       const p = porta(a.lugar);
       mx = p.x * TILE + 6;
       my = p.y * TILE - 10;
+    } else if (a.tipo === 'bau') {
+      mx = BAU.x * TILE + 6;
+      my = BAU.y * TILE - 12;
     } else {
       mx = a.npc.x * TILE + 6;
       my = a.npc.y * TILE - 14;

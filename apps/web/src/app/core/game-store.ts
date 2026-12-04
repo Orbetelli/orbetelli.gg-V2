@@ -10,10 +10,11 @@ interface Save {
   desbloqueadas: string[];
   missoesLidas: string[];
   lugaresVisitados: string[];
+  bauAberto: boolean;
 }
 
 const CHAVE = 'jornada:save';
-const VAZIO: Save = { visitante: null, desbloqueadas: [], missoesLidas: [], lugaresVisitados: [] };
+const VAZIO: Save = { visitante: null, desbloqueadas: [], missoesLidas: [], lugaresVisitados: [], bauAberto: false };
 
 @Injectable({ providedIn: 'root' })
 export class GameStore {
@@ -22,6 +23,14 @@ export class GameStore {
   readonly visitante = computed(() => this.estado().visitante);
   readonly temJogoSalvo = computed(() => this.estado().visitante !== null);
   readonly desbloqueadas = computed(() => new Set(this.estado().desbloqueadas));
+  readonly jornadaCompleta = computed(() => this.desbloqueadas().has('jornada-completa'));
+  readonly bauAberto = computed(() => this.estado().bauAberto);
+  /** Conquistas que contam para a final (as secretas ficam de fora). */
+  readonly progresso = computed(() => {
+    const contam = conquistas.filter((c) => !c.secreta && c.gatilho !== 'conquistas:todas');
+    const feitas = contam.filter((c) => this.desbloqueadas().has(c.id)).length;
+    return { feitas, total: contam.length };
+  });
 
   /** Onde o jogador estava no mapa (vale só nesta visita). */
   readonly posicaoMapa = signal<{ x: number; y: number } | null>(null);
@@ -63,6 +72,10 @@ export class GameStore {
     if (LUGARES_DO_MAPA.every((l) => visitados.includes(l))) this.evento('mapa:todos-os-lugares');
   }
 
+  abrirBau(): void {
+    this.estado.update((s) => ({ ...s, bauAberto: true }));
+  }
+
   /** Dispara um gatilho do jogo; se houver conquista ligada a ele, ela é destravada. */
   evento(gatilho: string): void {
     const conquista = conquistas.find((c) => c.gatilho === gatilho);
@@ -78,7 +91,7 @@ export class GameStore {
     // Todas as outras destravadas? Libera a conquista final.
     const final = conquistas.find((c) => c.gatilho === 'conquistas:todas');
     if (final && !novas.includes(final.id)) {
-      const resto = conquistas.filter((c) => c.id !== final.id);
+      const resto = conquistas.filter((c) => c.id !== final.id && !c.secreta);
       if (resto.every((c) => novas.includes(c.id))) this.evento('conquistas:todas');
     }
   }
@@ -93,6 +106,7 @@ export class GameStore {
         desbloqueadas: Array.isArray(s.desbloqueadas) ? s.desbloqueadas : [],
         missoesLidas: Array.isArray(s.missoesLidas) ? s.missoesLidas : [],
         lugaresVisitados: Array.isArray(s.lugaresVisitados) ? s.lugaresVisitados : [],
+        bauAberto: s.bauAberto === true,
       };
     } catch {
       return VAZIO;

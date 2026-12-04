@@ -83,6 +83,8 @@ export interface Conquista {
   raridade: 'comum' | 'rara' | 'epica' | 'lendaria';
   /** Evento do jogo que destrava a conquista */
   gatilho: string;
+  /** Secreta: aparece como ??? e não conta para a "Jornada completa" */
+  secreta?: boolean;
 }
 
 export interface Dialogo {

@@ -9,6 +9,7 @@ import {
   type StatusMissao,
   type Texto,
 } from '@orbetelli-gg/data';
+import { GameStore } from '../../core/game-store';
 import { IdiomaService } from '../../core/idioma.service';
 
 type Filtro = 'todas' | 'principal' | 'secundaria';
@@ -59,6 +60,7 @@ const UI = {
 })
 export class RapidoComponent {
   protected readonly idioma = inject(IdiomaService);
+  private readonly store = inject(GameStore);
   protected readonly perfil = perfil;
   protected readonly diario = diario;
   protected readonly ui = UI;
@@ -90,6 +92,10 @@ export class RapidoComponent {
     };
     if (!e.inicio) return this.t(e.tipo === 'estudo' ? UI.andamento : UI.paralelo);
     return `${fmt(e.inicio)} — ${e.fim ? fmt(e.fim) : this.t(UI.atual)}`;
+  }
+
+  protected verVersao(id: string): void {
+    if (id === 'v1') this.store.evento('link:v1');
   }
 
   protected async copiarEmail(): Promise<void> {

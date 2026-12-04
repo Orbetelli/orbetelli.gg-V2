@@ -118,7 +118,7 @@
             @if (ultima) {
               <strong>{{ v.nome }}</strong> <span class="aqui">● {{ t(ui.voceEsta) }}</span>
             } @else {
-              <a [href]="v.url" target="_blank" rel="noopener">{{ v.nome }}</a>
+              <a [href]="v.url" target="_blank" rel="noopener" (click)="verVersao(v.id)">{{ v.nome }}</a>
             }
             <span class="desc">{{ t(v.descricao) }}</span>
           </li>

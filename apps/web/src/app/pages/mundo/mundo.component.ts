@@ -11,7 +11,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { dialogos, spriteGuia, spriteRicardo, type Dialogo } from '@orbetelli-gg/data';
+import { dialogos, perfil, spriteGuia, spriteRicardo, type Dialogo } from '@orbetelli-gg/data';
 import { GameStore } from '../../core/game-store';
 import { IdiomaService } from '../../core/idioma.service';
 import { MundoVivoService } from '../../core/mundo-vivo.service';
@@ -19,11 +19,15 @@ import type { Clima, Fase } from '../../jogo/ambiente';
 import { LUGARES } from '../../jogo/mapa-dados';
 import { Motor, type Alvo } from '../../jogo/motor';
 import { CaixaDialogoComponent } from '../../shared/caixa-dialogo.component';
+import { ConversaGuiaComponent } from '../../shared/conversa-guia.component';
+import { PainelConquistasComponent } from '../../shared/painel-conquistas.component';
+
+type Painel = 'nenhum' | 'dialogo' | 'conversa' | 'conquistas' | 'pergaminho';
 
 /** O Reino do ABC: mapa no canvas + HUD, avisos e diálogos em Angular. */
 @Component({
   selector: 'app-mundo',
-  imports: [RouterLink, CaixaDialogoComponent],
+  imports: [RouterLink, CaixaDialogoComponent, ConversaGuiaComponent, PainelConquistasComponent],
   template: `
     <div class="palco">
       <canvas #tela role="img" [attr.aria-label]="descricao()"></canvas>
@@ -41,6 +45,9 @@ import { CaixaDialogoComponent } from '../../shared/caixa-dialogo.component';
         <p class="dica painel">
           {{ pt() ? 'Setas/WASD andar · Enter interagir · Esc menu' : 'Arrows/WASD move · Enter interact · Esc menu' }}
         </p>
+        <button type="button" class="btn-pixel fantasma conquistas" (click)="abrir('conquistas')">
+          ★ {{ store.progresso().feitas }}/{{ store.progresso().total }}
+        </button>
         <a routerLink="/menu" class="btn-pixel">Menu</a>
         <div class="idioma" role="group" aria-label="Idioma / Language">
           <button type="button" [class.ativo]="pt()" (click)="idioma.alternar('pt')">PT</button>
@@ -50,7 +57,7 @@ import { CaixaDialogoComponent } from '../../shared/caixa-dialogo.component';
     </header>
 
     @if (aviso(); as texto) {
-      @if (!falando()) {
+      @if (painel() === 'nenhum') {
         <div class="aviso painel" aria-live="polite">
           <span>{{ texto }}</span>
           <button type="button" class="btn-pixel" (click)="motor?.interagir()">Enter</button>
@@ -58,15 +65,42 @@ import { CaixaDialogoComponent } from '../../shared/caixa-dialogo.component';
       }
     }
 
-    @if (falando(); as d) {
+    @if (painel() === 'dialogo' && falando(); as d) {
       <div class="dialogo">
         <app-caixa-dialogo
           [npc]="d.npc"
           [falas]="d.falas"
           [retrato]="guia"
           [visitante]="store.visitante()"
-          (terminou)="fecharDialogo()"
+          (terminou)="painel.set('conversa')"
         />
+      </div>
+    }
+
+    @if (painel() === 'conversa') {
+      <div class="sobreposto embaixo"><app-conversa-guia (fechar)="fechar()" /></div>
+    }
+
+    @if (painel() === 'conquistas') {
+      <div class="sobreposto"><app-painel-conquistas (fechar)="fechar()" /></div>
+    }
+
+    @if (painel() === 'pergaminho') {
+      <div class="sobreposto">
+        <section class="painel pergaminho" role="dialog" aria-modal="true" [attr.aria-label]="pt() ? 'Pergaminho do Dev' : 'Dev Scroll'">
+          <p class="rotulo-pixel ouro">{{ pt() ? 'Jornada completa!' : 'Journey complete!' }}</p>
+          <h2>{{ pt() ? 'Você encontrou o Pergaminho do Dev' : 'You found the Dev Scroll' }}</h2>
+          <p>
+            {{ pt()
+              ? 'Obrigado por explorar o reino todo, ' + (store.visitante() ?? 'viajante') + '! Aqui dentro está o currículo completo do Ricardo. Se curtiu a jornada, ele adoraria conversar.'
+              : 'Thanks for exploring the whole realm, ' + (store.visitante() ?? 'traveler') + "! Inside is Ricardo's full résumé. If you enjoyed the journey, he'd love to talk." }}
+          </p>
+          <div class="acoes">
+            <a class="btn-pixel" [href]="idioma.t(perfil.curriculo)" target="_blank" rel="noopener">{{ pt() ? 'Abrir currículo' : 'Open résumé' }}</a>
+            <a class="btn-pixel fantasma" routerLink="/menu/salvar">{{ pt() ? 'Falar com o Ricardo' : 'Talk to Ricardo' }}</a>
+            <button type="button" class="btn-pixel fantasma" (click)="fechar()">{{ pt() ? 'Fechar' : 'Close' }}</button>
+          </div>
+        </section>
       </div>
     }
 
@@ -103,6 +137,14 @@ import { CaixaDialogoComponent } from '../../shared/caixa-dialogo.component';
       display: flex; align-items: center; gap: 14px; padding: 10px 12px 10px 18px;
       font-size: 20px; max-width: calc(100vw - 32px);
     }
+    .conquistas { min-height: 44px; font-size: 11px; background: var(--painel); }
+    .sobreposto { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; background: rgba(14,15,26,.55); }
+    .sobreposto.embaixo { align-items: end; padding-bottom: 20px; background: rgba(14,15,26,.35); }
+    .pergaminho { width: min(560px, calc(100vw - 32px)); padding: 22px 24px; display: grid; gap: 12px; font-size: 19px; line-height: 1.45; }
+    .pergaminho h2 { margin: 0; font: 400 16px/1.5 var(--fonte-pixel); }
+    .pergaminho p { margin: 0; }
+    .ouro { color: var(--ouro); }
+    .acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
     .dialogo { position: absolute; left: 0; right: 0; bottom: 20px; padding: 0 max(4vw, 16px); }
     .dialogo app-caixa-dialogo { display: block; max-width: 980px; margin: 0 auto; }
 
@@ -116,6 +158,7 @@ import { CaixaDialogoComponent } from '../../shared/caixa-dialogo.component';
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '(document:keydown.escape)': 'escape()' },
 })
 export class MundoComponent {
   protected readonly idioma = inject(IdiomaService);
@@ -130,6 +173,8 @@ export class MundoComponent {
   protected readonly guia = spriteGuia;
   protected readonly alvo = signal<Alvo>(null);
   protected readonly falando = signal<Dialogo | null>(null);
+  protected readonly painel = signal<Painel>('nenhum');
+  protected readonly perfil = perfil;
 
   protected readonly pt = computed(() => this.idioma.atual() === 'pt');
 
@@ -137,6 +182,7 @@ export class MundoComponent {
     const a = this.alvo();
     if (!a) return null;
     if (a.tipo === 'npc') return this.pt() ? `Falar com ${a.npc.nome}` : `Talk to ${a.npc.nome}`;
+    if (a.tipo === 'bau') return this.pt() ? 'Abrir o baú' : 'Open the chest';
     return `${this.pt() ? 'Entrar' : 'Enter'}: ${this.idioma.t(a.lugar.nome)}`;
   });
 
@@ -178,6 +224,7 @@ export class MundoComponent {
         idioma: () => this.idioma.atual(),
         inicio: this.store.posicaoMapa(),
         ambiente: () => this.vivo.ambiente(),
+        bau: () => (!this.store.jornadaCompleta() ? 'escondido' : this.store.bauAberto() ? 'aberto' : 'fechado'),
         aoMudarAlvo: (a) => this.alvo.set(a),
         aoInteragir: (a) => this.interagir(a),
         aoMenu: () => this.irPara('/menu'),
@@ -203,17 +250,32 @@ export class MundoComponent {
       this.irPara(a.lugar.rota);
       return;
     }
+    if (a.tipo === 'bau') {
+      this.store.abrirBau();
+      this.abrir('pergaminho');
+      return;
+    }
     const d = dialogos.find((x) => x.id === a.npc.dialogo);
     if (!d) return;
-    this.motor?.pausar(true);
     this.falando.set(d);
+    this.abrir('dialogo');
   }
 
-  protected fecharDialogo(): void {
+  protected abrir(p: Painel): void {
+    this.motor?.pausar(true);
+    this.painel.set(p);
+  }
+
+  protected fechar(): void {
+    this.painel.set('nenhum');
     this.falando.set(null);
-    this.store.evento('npc:pergunta');
-    // Solta o jogador no próximo ciclo, para o mesmo Enter não reabrir o diálogo.
+    // Solta o jogador no próximo ciclo, para o mesmo Enter/Esc não reabrir nada.
     setTimeout(() => this.motor?.pausar(false));
+  }
+
+  /** Esc durante o diálogo inicial do Guia (os outros painéis tratam o próprio Esc). */
+  protected escape(): void {
+    if (this.painel() === 'dialogo') this.fechar();
   }
 
   private irPara(rota: string): void {

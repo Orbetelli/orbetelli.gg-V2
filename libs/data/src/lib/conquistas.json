@@ -45,8 +45,8 @@
       "en": "Chat with the Guide"
     },
     "descricao": {
-      "pt": "Conversou com o Guia da Vila.",
-      "en": "Talked to the Village Guide."
+      "pt": "Fez uma pergunta ao Guia da Vila.",
+      "en": "Asked the Village Guide a question."
     },
     "raridade": "comum",
     "gatilho": "npc:pergunta"
@@ -75,7 +75,8 @@
       "en": "Defeated the wild Bug."
     },
     "raridade": "epica",
-    "gatilho": "batalha:vitoria"
+    "gatilho": "batalha:vitoria",
+    "secreta": true
   },
   {
     "id": "jornada-completa",
@@ -84,8 +85,8 @@
       "en": "Journey complete"
     },
     "descricao": {
-      "pt": "Destravou todas as conquistas — o Salvar jogo está liberado.",
-      "en": "Unlocked every achievement — Save game is now open."
+      "pt": "Destravou todas as conquistas — um baú apareceu perto da Taverna.",
+      "en": "Unlocked every achievement — a chest appeared near the Tavern."
     },
     "raridade": "lendaria",
     "gatilho": "conquistas:todas"

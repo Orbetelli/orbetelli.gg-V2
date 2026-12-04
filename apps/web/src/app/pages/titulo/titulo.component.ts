@@ -11,6 +11,7 @@ import { RouterLink } from '@angular/router';
 import { perfil, spriteRicardo, type Texto } from '@orbetelli-gg/data';
 import { GameStore } from '../../core/game-store';
 import { IdiomaService } from '../../core/idioma.service';
+import { NpcService } from '../../core/npc.service';
 import { SpriteComponent } from '../../shared/sprite.component';
 
 interface Opcao {
@@ -76,6 +77,11 @@ export class TituloComponent {
   protected readonly selecionada = signal(0);
 
   private readonly links = viewChildren<ElementRef<HTMLAnchorElement>>('opcao');
+
+  constructor() {
+    // Acorda a API do Guia enquanto a pessoa ainda está na tela de título.
+    inject(NpcService).acordar();
+  }
 
   protected readonly opcoes = computed<Opcao[]>(() => {
     const lista: Opcao[] = [];

@@ -516,3 +516,30 @@ export function desenharLuzesEpoca(ctx: Ctx, estacao: 'natal' | 'halloween' | nu
   }
   ctx.globalAlpha = 1;
 }
+
+// ---------------- baú da recompensa ----------------
+
+export function desenharBau(ctx: Ctx, x: number, y: number, aberto: boolean, agora: number): void {
+  ctx.fillStyle = 'rgba(0,0,0,.25)';
+  ctx.fillRect(x + 1, y + 13, 14, 3);
+  if (aberto) {
+    bloco(ctx, x + 2, y + 2, 12, 4, '#7a4a2a'); // tampa levantada
+    r(ctx, x + 2, y + 2, 12, 1, '#a87245');
+  }
+  bloco(ctx, x + 2, y + 6, 12, 8, '#8a5a34');
+  r(ctx, x + 2, y + 6, 12, 1, '#a87245');
+  r(ctx, x + 2, y + 9, 12, 1, OURO);
+  if (!aberto) {
+    bloco(ctx, x + 1, y + 3, 14, 4, '#7a4a2a');
+    r(ctx, x + 1, y + 3, 14, 1, '#a87245');
+    r(ctx, x + 7, y + 6, 2, 3, OURO); // fechadura
+    // brilhos girando em volta
+    const t = agora / 400;
+    for (let i = 0; i < 3; i++) {
+      const a = t + (i * Math.PI * 2) / 3;
+      r(ctx, x + 7 + Math.round(Math.cos(a) * 9), y + 7 + Math.round(Math.sin(a) * 7), 1, 1, '#fff6c8');
+    }
+  } else {
+    r(ctx, x + 4, y + 6, 8, 2, '#f6e7b0'); // pergaminho dentro
+  }
+}

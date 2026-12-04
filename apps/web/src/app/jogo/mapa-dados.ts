@@ -73,6 +73,9 @@ export const ENFEITES: Enfeite[] = [
   { tipo: 'vaso', x: 44, y: 19 },
 ];
 
+/** Onde o baú da "Jornada completa" aparece (tile), ao lado da Taverna. */
+export const BAU = { x: 35, y: 19 };
+
 /** Onde o jogador nasce (tile). */
 export const INICIO = { x: 8, y: 12 };
 
