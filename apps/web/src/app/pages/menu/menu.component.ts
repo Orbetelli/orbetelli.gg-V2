@@ -13,7 +13,7 @@ const ITENS: { rota: string; nome: Texto }[] = [
   { rota: 'salvar', nome: { pt: 'Salvar jogo', en: 'Save game' } },
 ];
 
-/** Menu de pausa: navegação à esquerda, aba escolhida à direita. Esc volta ao título. */
+/** Menu de pausa: navegação à esquerda, aba escolhida à direita. Esc volta ao mapa. */
 @Component({
   selector: 'app-menu',
   imports: [RouterLink, RouterLinkActive, RouterOutlet, SpriteComponent],
@@ -29,7 +29,7 @@ const ITENS: { rota: string; nome: Texto }[] = [
         </nav>
 
         <div class="painel ficha">
-          <app-sprite [sprite]="ricardo" [escala]="4" />
+          <app-sprite [sprite]="ricardo" [escala]="5" />
           <div>
             <p class="rotulo-pixel nome">{{ perfil.nome }}</p>
             <p>{{ idioma.t(perfil.classe) }}</p>
@@ -43,7 +43,8 @@ const ITENS: { rota: string; nome: Texto }[] = [
             <p class="apagado">{{ idioma.atual() === 'pt' ? 'Jogando como' : 'Playing as' }}: <b>{{ v }}</b></p>
           }
           <div class="acoes">
-            <a routerLink="/" class="voltar">Esc · {{ idioma.atual() === 'pt' ? 'Título' : 'Title' }}</a>
+            <a routerLink="/mundo" class="voltar">Esc · {{ idioma.atual() === 'pt' ? 'Mapa' : 'Map' }}</a>
+            <a routerLink="/" class="voltar">{{ idioma.atual() === 'pt' ? 'Título' : 'Title' }}</a>
             <div class="idioma" role="group" aria-label="Idioma / Language">
               <button type="button" [class.ativo]="idioma.atual() === 'pt'" (click)="idioma.alternar('pt')">PT</button>
               <button type="button" [class.ativo]="idioma.atual() === 'en'" (click)="idioma.alternar('en')">EN</button>
@@ -76,7 +77,7 @@ const ITENS: { rota: string; nome: Texto }[] = [
     .itens a.ativo .seta { visibility: visible; animation: seta .8s steps(2) infinite; }
     .itens a:hover { color: var(--luar); }
     @keyframes seta { 50% { transform: translateX(4px); } }
-    .ficha { display: flex; gap: 14px; align-items: center; padding: 14px; font-size: 17px; }
+    .ficha { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; padding: 14px 16px; font-size: 17px; }
     .ficha p { margin: 0 0 4px; }
     .nome { color: var(--ceu); }
     .apagado { color: var(--apagado); }
@@ -100,9 +101,9 @@ export class MenuComponent {
   protected readonly perfil = perfil;
   protected readonly ricardo = spriteRicardo;
   /** A guilda é o trabalho atual (primeira entrada do diário sem data de fim). */
-  protected readonly guilda = diario.find((e) => e.tipo === 'trabalho' && !e.fim)?.organizacao ?? '—';
+  protected readonly guilda = diario.find((e) => e.tipo === 'trabalho' && !e.fim)?.organizacaoCurta ?? '—';
 
   protected sair(): void {
-    this.router.navigateByUrl('/');
+    this.router.navigateByUrl('/mundo');
   }
 }

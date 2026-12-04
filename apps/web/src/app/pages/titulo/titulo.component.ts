@@ -80,7 +80,7 @@ export class TituloComponent {
   protected readonly opcoes = computed<Opcao[]>(() => {
     const lista: Opcao[] = [];
     if (this.store.temJogoSalvo()) {
-      lista.push({ id: 'continuar', rotulo: { pt: 'Continuar', en: 'Continue' }, rota: '/menu' });
+      lista.push({ id: 'continuar', rotulo: { pt: 'Continuar', en: 'Continue' }, rota: '/mundo' });
     }
     lista.push(
       { id: 'novo', rotulo: { pt: 'Novo jogo', en: 'New game' }, rota: '/novo-jogo' },

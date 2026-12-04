@@ -65,6 +65,8 @@ export interface EntradaDiario {
   tipo: 'trabalho' | 'projeto' | 'estudo';
   cargo: Texto;
   organizacao: string;
+  /** Versão curta, para espaços apertados (ex.: a ficha do menu) */
+  organizacaoCurta: string;
   /** 'AAAA-MM' */
   inicio: string | null;
   /** 'AAAA-MM' ou null quando é atual */

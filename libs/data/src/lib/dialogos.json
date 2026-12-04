@@ -3,23 +3,60 @@
     "id": "boas-vindas",
     "npc": "Guia da Vila",
     "falas": [
-      { "pt": "Ah, um viajante! Qual é o seu nome?", "en": "Ah, a traveler! What's your name?" },
-      { "pt": "Bem-vindo ao Reino do ABC, {visitante}. Procura um dev?", "en": "Welcome to the ABC Realm, {visitante}. Looking for a dev?" },
-      { "pt": "Siga até a Forja: lá estão as missões do Ricardo — CondoTrack, MoonDesk e DDhub.", "en": "Head to the Forge: Ricardo's quests are there — CondoTrack, MoonDesk and DDhub." }
+      {
+        "pt": "Ah, um viajante! Qual é o seu nome?",
+        "en": "Ah, a traveler! What's your name?"
+      },
+      {
+        "pt": "Bem-vindo ao Reino do ABC, {visitante}. Procura um dev?",
+        "en": "Welcome to the ABC Realm, {visitante}. Looking for a dev?"
+      },
+      {
+        "pt": "Siga até a Forja: lá estão as missões do Ricardo — CondoTrack, MoonDesk e DDhub.",
+        "en": "Head to the Forge: Ricardo's quests are there — CondoTrack, MoonDesk and DDhub."
+      }
+    ]
+  },
+  {
+    "id": "guia-mapa",
+    "npc": "Guia da Vila",
+    "falas": [
+      {
+        "pt": "De volta por aqui, {visitante}? Deixa eu te mostrar o reino.",
+        "en": "Back again, {visitante}? Let me show you around the realm."
+      },
+      {
+        "pt": "A Forja guarda as missões do Ricardo. Na Vila da Saúde está a história dele, e a Biblioteca tem todo o equipamento.",
+        "en": "The Forge holds Ricardo's quests. The Health Village tells his story, and the Library has all his equipment."
+      },
+      {
+        "pt": "Quer falar com ele? Passe na Taverna e salve o jogo.",
+        "en": "Want to talk to him? Stop by the Tavern and save the game."
+      },
+      {
+        "pt": "Em breve vou aprender a responder suas perguntas sobre ele. Volte logo!",
+        "en": "Soon I'll learn to answer your questions about him. Come back soon!"
+      }
     ]
   },
   {
     "id": "forja",
     "npc": "Ferreira",
     "falas": [
-      { "pt": "Aqui se forjam os projetos, {visitante}. Escolha uma missão para ver os detalhes.", "en": "Projects are forged here, {visitante}. Pick a quest to see the details." }
+      {
+        "pt": "Aqui se forjam os projetos, {visitante}. Escolha uma missão para ver os detalhes.",
+        "en": "Projects are forged here, {visitante}. Pick a quest to see the details."
+      }
     ]
   },
   {
     "id": "taverna",
     "npc": "Taverneira",
     "falas": [
-      { "pt": "Quer deixar um recado para o Ricardo? É só salvar o jogo.", "en": "Want to leave Ricardo a message? Just save the game." }
+      {
+        "pt": "Quer deixar um recado para o Ricardo? É só salvar o jogo.",
+        "en": "Want to leave Ricardo a message? Just save the game."
+      }
     ]
   }
 ]

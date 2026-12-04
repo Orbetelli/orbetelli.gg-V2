@@ -82,7 +82,6 @@ export class NovoJogoComponent {
   }
 
   protected entrar(): void {
-    // Etapa 4 troca para o mapa do mundo.
-    this.router.navigateByUrl('/menu/missoes');
+    this.router.navigateByUrl('/mundo');
   }
 }

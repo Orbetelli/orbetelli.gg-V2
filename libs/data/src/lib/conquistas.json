@@ -45,8 +45,8 @@
       "en": "Chat with the Guide"
     },
     "descricao": {
-      "pt": "Fez uma pergunta ao Guia da Vila.",
-      "en": "Asked the Village Guide a question."
+      "pt": "Conversou com o Guia da Vila.",
+      "en": "Talked to the Village Guide."
     },
     "raridade": "comum",
     "gatilho": "npc:pergunta"

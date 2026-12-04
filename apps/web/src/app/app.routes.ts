@@ -15,6 +15,11 @@ export const appRoutes: Route[] = [
     loadComponent: () => import('./pages/novo-jogo/novo-jogo.component').then((m) => m.NovoJogoComponent),
   },
   {
+    path: 'mundo',
+    title: `Reino do ABC · ${TITULO}`,
+    loadComponent: () => import('./pages/mundo/mundo.component').then((m) => m.MundoComponent),
+  },
+  {
     path: 'menu',
     loadComponent: () => import('./pages/menu/menu.component').then((m) => m.MenuComponent),
     children: [
