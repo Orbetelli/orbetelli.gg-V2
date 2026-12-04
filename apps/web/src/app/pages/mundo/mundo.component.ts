@@ -11,12 +11,12 @@ import {
   viewChild,
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { dialogos, perfil, spriteGuia, spriteRicardo, type Dialogo } from '@orbetelli-gg/data';
+import { dialogos, montarPet, montarSprite, perfil, spriteGuia, type Dialogo, type SpriteDef } from '@orbetelli-gg/data';
 import { GameStore } from '../../core/game-store';
 import { IdiomaService } from '../../core/idioma.service';
 import { MundoVivoService } from '../../core/mundo-vivo.service';
 import type { Clima, Fase } from '../../jogo/ambiente';
-import { LUGARES } from '../../jogo/mapa-dados';
+import { LUGARES, type Npc } from '../../jogo/mapa-dados';
 import { Motor, type Alvo } from '../../jogo/motor';
 import { CaixaDialogoComponent } from '../../shared/caixa-dialogo.component';
 import { ConversaGuiaComponent } from '../../shared/conversa-guia.component';
@@ -48,6 +48,7 @@ type Painel = 'nenhum' | 'dialogo' | 'conversa' | 'conquistas' | 'pergaminho';
         <button type="button" class="btn-pixel fantasma conquistas" (click)="abrir('conquistas')">
           ★ {{ store.progresso().feitas }}/{{ store.progresso().total }}
         </button>
+        <a routerLink="/visual" class="btn-pixel fantasma conquistas">{{ pt() ? 'Visual' : 'Look' }}</a>
         <a routerLink="/menu" class="btn-pixel">Menu</a>
         <div class="idioma" role="group" aria-label="Idioma / Language">
           <button type="button" [class.ativo]="pt()" (click)="idioma.alternar('pt')">PT</button>
@@ -70,9 +71,9 @@ type Painel = 'nenhum' | 'dialogo' | 'conversa' | 'conquistas' | 'pergaminho';
         <app-caixa-dialogo
           [npc]="d.npc"
           [falas]="d.falas"
-          [retrato]="guia"
+          [retrato]="retrato()"
           [visitante]="store.visitante()"
-          (terminou)="painel.set('conversa')"
+          (terminou)="fimDoDialogo()"
         />
       </div>
     }
@@ -174,6 +175,9 @@ export class MundoComponent {
   protected readonly alvo = signal<Alvo>(null);
   protected readonly falando = signal<Dialogo | null>(null);
   protected readonly painel = signal<Painel>('nenhum');
+  /** NPC da conversa atual (para o retrato e o que vem depois das falas). */
+  private readonly npcAtual = signal<Npc | null>(null);
+  protected readonly retrato = computed<SpriteDef>(() => this.npcAtual()?.sprite ?? spriteGuia);
   protected readonly perfil = perfil;
 
   protected readonly pt = computed(() => this.idioma.atual() === 'pt');
@@ -181,7 +185,7 @@ export class MundoComponent {
   protected readonly aviso = computed(() => {
     const a = this.alvo();
     if (!a) return null;
-    if (a.tipo === 'npc') return this.pt() ? `Falar com ${a.npc.nome}` : `Talk to ${a.npc.nome}`;
+    if (a.tipo === 'npc') return `${this.pt() ? 'Falar com' : 'Talk to'} ${this.idioma.t(a.npc.nome)}`;
     if (a.tipo === 'bau') return this.pt() ? 'Abrir o baú' : 'Open the chest';
     return `${this.pt() ? 'Entrar' : 'Enter'}: ${this.idioma.t(a.lugar.nome)}`;
   });
@@ -219,8 +223,8 @@ export class MundoComponent {
   constructor() {
     afterNextRender(() => {
       this.motor = new Motor(this.tela().nativeElement, {
-        jogador: spriteRicardo,
-        npcs: { guia: spriteGuia },
+        jogador: montarSprite(this.store.avatar()),
+        pet: montarPet(this.store.avatar().pet, this.store.avatar().corPet),
         idioma: () => this.idioma.atual(),
         inicio: this.store.posicaoMapa(),
         ambiente: () => this.vivo.ambiente(),
@@ -257,8 +261,16 @@ export class MundoComponent {
     }
     const d = dialogos.find((x) => x.id === a.npc.dialogo);
     if (!d) return;
+    this.store.evento(`npc:${a.npc.id}`);
+    this.npcAtual.set(a.npc);
     this.falando.set(d);
     this.abrir('dialogo');
+  }
+
+  /** Depois das falas: o Guia abre a conversa com IA; os outros moradores só se despedem. */
+  protected fimDoDialogo(): void {
+    if (this.npcAtual()?.id === 'guia') this.painel.set('conversa');
+    else this.fechar();
   }
 
   protected abrir(p: Painel): void {

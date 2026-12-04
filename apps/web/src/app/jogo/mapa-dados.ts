@@ -1,4 +1,14 @@
-import type { Texto } from '@orbetelli-gg/data';
+import {
+  NPC_BIBLIOTECARIA,
+  NPC_DOUTORA,
+  NPC_FERREIRA,
+  GATO_DA_VILA,
+  NPC_TAVERNEIRA,
+  spriteGuia,
+  spriteRicardo,
+  type SpriteDef,
+  type Texto,
+} from '@orbetelli-gg/data';
 
 /** Tamanho de um tile em pixels do mundo (o zoom da tela multiplica isso). */
 export const TILE = 16;
@@ -39,15 +49,33 @@ export function porta(l: Lugar): { x: number; y: number } {
   return { x: l.x + Math.floor(l.w / 2), y: l.y + l.h - 1 };
 }
 
+export type NpcId = 'guia' | 'ricardo' | 'ferreira' | 'bibliotecaria' | 'doutora' | 'taverneira' | 'gato';
+
 export interface Npc {
-  id: 'guia';
-  nome: string;
-  x: number; // tile
-  y: number; // tile
+  id: NpcId;
+  nome: Texto;
+  /** Casa do NPC (tile): ele passeia em volta dela. */
+  x: number;
+  y: number;
+  /** Até quantos tiles ele se afasta da casa (0 = fica parado). */
+  raio: number;
   dialogo: string; // id em dialogos.json
+  sprite: SpriteDef;
+  /** Quadros de caminhada prontos (animais); humanos são gerados a partir de `sprite`. */
+  quadros?: SpriteDef[];
+  /** O desenho original olha para a esquerda (animais). */
+  olhaEsquerda?: boolean;
 }
 
-export const NPCS: Npc[] = [{ id: 'guia', nome: 'Guia da Vila', x: 15, y: 10, dialogo: 'guia-mapa' }];
+export const NPCS: Npc[] = [
+  { id: 'guia', nome: { pt: 'Guia da Vila', en: 'Village Guide' }, x: 15, y: 10, raio: 0, dialogo: 'guia-mapa', sprite: spriteGuia },
+  { id: 'ricardo', nome: { pt: 'Ricardo', en: 'Ricardo' }, x: 4, y: 11, raio: 2, dialogo: 'ricardo', sprite: spriteRicardo },
+  { id: 'ferreira', nome: { pt: 'Ferreira', en: 'Blacksmith' }, x: 20, y: 10, raio: 2, dialogo: 'ferreira', sprite: NPC_FERREIRA },
+  { id: 'bibliotecaria', nome: { pt: 'Bibliotecária', en: 'Librarian' }, x: 35, y: 10, raio: 2, dialogo: 'bibliotecaria', sprite: NPC_BIBLIOTECARIA },
+  { id: 'doutora', nome: { pt: 'Doutora', en: 'Doctor' }, x: 7, y: 18, raio: 2, dialogo: 'doutora', sprite: NPC_DOUTORA },
+  { id: 'taverneira', nome: { pt: 'Taverneira', en: 'Innkeeper' }, x: 41, y: 23, raio: 3, dialogo: 'taverneira', sprite: NPC_TAVERNEIRA },
+  { id: 'gato', nome: { pt: 'Gato da vila', en: 'Village cat' }, x: 27, y: 17, raio: 4, dialogo: 'gato', sprite: GATO_DA_VILA[0], quadros: GATO_DA_VILA, olhaEsquerda: true },
+];
 
 export interface Enfeite {
   tipo: 'cerca' | 'correio' | 'bigorna' | 'barril' | 'poste' | 'banco' | 'vaso';

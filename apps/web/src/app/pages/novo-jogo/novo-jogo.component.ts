@@ -82,6 +82,7 @@ export class NovoJogoComponent {
   }
 
   protected entrar(): void {
-    this.router.navigateByUrl('/mundo');
+    // Depois das boas-vindas, o visitante monta o próprio personagem.
+    this.router.navigateByUrl('/visual');
   }
 }

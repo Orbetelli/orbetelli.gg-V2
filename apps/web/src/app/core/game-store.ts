@@ -1,5 +1,5 @@
 import { Injectable, computed, effect, signal } from '@angular/core';
-import { conquistas, missoes } from '@orbetelli-gg/data';
+import { AVATAR_PADRAO, conquistas, missoes, validarAvatar, type AvatarConfig } from '@orbetelli-gg/data';
 
 /** Lugares do mapa (ids iguais aos de jogo/mapa-dados.ts). */
 const LUGARES_DO_MAPA = ['casa', 'forja', 'biblioteca', 'vila', 'taverna'];
@@ -11,10 +11,11 @@ interface Save {
   missoesLidas: string[];
   lugaresVisitados: string[];
   bauAberto: boolean;
+  avatar: AvatarConfig | null;
 }
 
 const CHAVE = 'jornada:save';
-const VAZIO: Save = { visitante: null, desbloqueadas: [], missoesLidas: [], lugaresVisitados: [], bauAberto: false };
+const VAZIO: Save = { visitante: null, desbloqueadas: [], missoesLidas: [], lugaresVisitados: [], bauAberto: false, avatar: null };
 
 @Injectable({ providedIn: 'root' })
 export class GameStore {
@@ -25,6 +26,9 @@ export class GameStore {
   readonly desbloqueadas = computed(() => new Set(this.estado().desbloqueadas));
   readonly jornadaCompleta = computed(() => this.desbloqueadas().has('jornada-completa'));
   readonly bauAberto = computed(() => this.estado().bauAberto);
+  /** Visual que o visitante montou (ou o padrão, se ainda não montou). */
+  readonly avatar = computed(() => this.estado().avatar ?? AVATAR_PADRAO);
+  readonly temAvatar = computed(() => this.estado().avatar !== null);
   /** Conquistas que contam para a final (as secretas ficam de fora). */
   readonly progresso = computed(() => {
     const contam = conquistas.filter((c) => !c.secreta && c.gatilho !== 'conquistas:todas');
@@ -72,6 +76,10 @@ export class GameStore {
     if (LUGARES_DO_MAPA.every((l) => visitados.includes(l))) this.evento('mapa:todos-os-lugares');
   }
 
+  definirAvatar(avatar: AvatarConfig): void {
+    this.estado.update((s) => ({ ...s, avatar }));
+  }
+
   abrirBau(): void {
     this.estado.update((s) => ({ ...s, bauAberto: true }));
   }
@@ -107,6 +115,7 @@ export class GameStore {
         missoesLidas: Array.isArray(s.missoesLidas) ? s.missoesLidas : [],
         lugaresVisitados: Array.isArray(s.lugaresVisitados) ? s.lugaresVisitados : [],
         bauAberto: s.bauAberto === true,
+        avatar: validarAvatar(s.avatar),
       };
     } catch {
       return VAZIO;

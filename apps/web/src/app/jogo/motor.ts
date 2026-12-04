@@ -1,4 +1,4 @@
-import type { Idioma, SpriteDef } from '@orbetelli-gg/data';
+import { quadrosDeCaminhada, type Idioma, type SpriteDef } from '@orbetelli-gg/data';
 import { AMBIENTE_PADRAO, TINTA, TINTA_CLIMA, type Ambiente } from './ambiente';
 import {
   desenharBau,
@@ -33,7 +33,6 @@ export type EstadoBau = 'escondido' | 'fechado' | 'aberto';
 
 export interface OpcoesMotor {
   jogador: SpriteDef;
-  npcs: Record<Npc['id'], SpriteDef>;
   idioma: () => Idioma;
   /** Chamado quando o que está ao alcance muda. */
   aoMudarAlvo: (alvo: Alvo) => void;
@@ -47,7 +46,29 @@ export interface OpcoesMotor {
   ambiente?: () => Ambiente;
   /** Baú da recompensa final. */
   bau?: () => EstadoBau;
+  /** Quadros do pet que segue o jogador (desenho olhando para a esquerda). */
+  pet?: SpriteDef[];
 }
+
+/** Estado de cada morador enquanto o mapa roda. */
+interface Morador {
+  npc: Npc;
+  /** Ponto dos pés (px do mundo). */
+  fx: number;
+  fy: number;
+  casaX: number;
+  casaY: number;
+  destino: { x: number; y: number } | null;
+  espera: number;
+  esquerda: boolean;
+  andando: boolean;
+  passo: number;
+  w: number;
+  h: number;
+}
+
+const PE_NPC = { w: 8, h: 4 };
+const VELOCIDADE_NPC = 26;
 
 interface Particula {
   x: number;
@@ -76,6 +97,23 @@ export class Motor {
   private passo = 0;
 
   private readonly teclas = new Set<string>();
+  /** Rastro dos pés do jogador: o pet segue por ele, desviando do que o jogador desviou. */
+  private readonly rastro: { x: number; y: number }[] = [];
+  private pet: { x: number; y: number; esquerda: boolean; andando: boolean; passo: number } | null = null;
+  private readonly moradores: Morador[] = NPCS.map((n) => ({
+    npc: n,
+    fx: n.x * TILE + 8,
+    fy: n.y * TILE + 15,
+    casaX: n.x * TILE + 8,
+    casaY: n.y * TILE + 15,
+    destino: null,
+    espera: 1 + Math.random() * 3,
+    esquerda: false,
+    andando: false,
+    passo: 0,
+    w: n.sprite.pixels[0].length,
+    h: n.sprite.pixels.length,
+  }));
   private destino: { x: number; y: number } | null = null;
   private alvo: Alvo = null;
 
@@ -102,6 +140,9 @@ export class Motor {
     if (opcoes.inicio) {
       this.x = opcoes.inicio.x;
       this.y = opcoes.inicio.y;
+    }
+    if (opcoes.pet?.length) {
+      this.pet = { x: this.x + PE.x - 8, y: this.y + PE.y + PE.h, esquerda: false, andando: false, passo: 0 };
     }
   }
 
@@ -251,6 +292,9 @@ export class Motor {
       this.passo += dt;
     }
 
+    this.atualizarPet(dt);
+    this.atualizarMoradores(dt);
+
     const novo = this.procurarAlvo();
     if (!mesmoAlvo(novo, this.alvo)) {
       this.alvo = novo;
@@ -271,7 +315,8 @@ export class Motor {
     return false;
   }
 
-  private livre(x: number, y: number, w: number, h: number): boolean {
+  /** Caixa livre? (para o jogador, ou para um morador quando `quem` é passado). */
+  private livre(x: number, y: number, w: number, h: number, quem?: Morador): boolean {
     if (x < 0 || y < 0 || x + w > LARGURA * TILE || y + h > ALTURA * TILE) return false;
     const pontos = [
       [x, y], [x + w - 0.01, y], [x, y + h - 0.01], [x + w - 0.01, y + h - 0.01],
@@ -281,11 +326,107 @@ export class Motor {
       const ty = Math.floor(py / TILE);
       if (tileSolido(this.tiles[ty]?.[tx])) return false;
       if (this.ocupadoPorPredio(tx, ty)) return false;
-      if (NPCS.some((n) => n.x === tx && n.y === ty)) return false;
       if (ENFEITES.some((e) => e.x === tx && e.y === ty)) return false;
       if (this.bau() !== 'escondido' && tx === BAU.x && ty === BAU.y) return false;
     }
+    const sobrepoe = (ax: number, ay: number, aw: number, ah: number) =>
+      x < ax + aw && x + w > ax && y < ay + ah && y + h > ay;
+    for (const m of this.moradores) {
+      if (m === quem) continue;
+      if (sobrepoe(m.fx - PE_NPC.w / 2, m.fy - PE_NPC.h, PE_NPC.w, PE_NPC.h)) return false;
+    }
+    if (quem && sobrepoe(this.x + PE.x, this.y + PE.y, PE.w, PE.h)) return false;
     return true;
+  }
+
+  /** O pet anda pelo rastro do jogador, sempre um pouco atrás. */
+  private atualizarPet(dt: number): void {
+    if (!this.pet) return;
+    const jx = this.x + PE.x + PE.w / 2;
+    const jy = this.y + PE.y + PE.h;
+    const ultimo = this.rastro[this.rastro.length - 1];
+    if (!ultimo || Math.hypot(ultimo.x - jx, ultimo.y - jy) >= 2) {
+      this.rastro.push({ x: jx, y: jy });
+      if (this.rastro.length > 80) this.rastro.shift();
+    }
+
+    // ponto do rastro que fica ~18px atrás do jogador
+    let alvo = { x: jx, y: jy };
+    let distancia = 0;
+    for (let i = this.rastro.length - 1; i > 0; i--) {
+      const a = this.rastro[i];
+      const b = this.rastro[i - 1];
+      distancia += Math.hypot(a.x - b.x, a.y - b.y);
+      alvo = b;
+      if (distancia >= 18) break;
+    }
+
+    const p = this.pet;
+    const dx = alvo.x - p.x;
+    const dy = alvo.y - p.y;
+    const longe = Math.hypot(jx - p.x, jy - p.y);
+    if (longe > 90) {
+      // ficou muito para trás (ex.: voltou do menu): reaparece perto
+      p.x = alvo.x;
+      p.y = alvo.y;
+      return;
+    }
+    const dist = Math.hypot(dx, dy);
+    if (dist < 1 || longe < 14) {
+      p.andando = false;
+      return;
+    }
+    const passo = Math.min(dist, Math.max(VELOCIDADE * 1.1, dist * 4) * dt);
+    p.x += (dx / dist) * passo;
+    p.y += (dy / dist) * passo;
+    p.andando = true;
+    p.passo += dt;
+    if (Math.abs(dx) > 0.5) p.esquerda = dx < 0;
+  }
+
+  /** Moradores passeiam perto de casa; param e olham para o jogador quando ele chega perto. */
+  private atualizarMoradores(dt: number): void {
+    const jx = this.x + PE.x + PE.w / 2;
+    for (const m of this.moradores) {
+      const conversando = this.alvo?.tipo === 'npc' && this.alvo.npc.id === m.npc.id;
+      if (conversando || m.npc.raio === 0 || this.reduzido) {
+        m.andando = false;
+        m.destino = null;
+        if (conversando) m.esquerda = jx < m.fx;
+        continue;
+      }
+      if (!m.destino) {
+        m.andando = false;
+        m.espera -= dt;
+        if (m.espera <= 0) {
+          // Escolhe um ponto na mesma linha ou coluna, dentro do raio da casa.
+          const passos = (Math.floor(Math.random() * (m.npc.raio * 2 + 1)) - m.npc.raio) * TILE;
+          m.destino = Math.random() < 0.5 ? { x: m.casaX + passos, y: m.fy } : { x: m.fx, y: m.casaY + passos };
+          m.espera = 1.5 + Math.random() * 3;
+        }
+        continue;
+      }
+      const dx = m.destino.x - m.fx;
+      const dy = m.destino.y - m.fy;
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) {
+        m.destino = null;
+        continue;
+      }
+      const passo = VELOCIDADE_NPC * (m.npc.id === 'gato' ? 1.6 : 1) * dt;
+      const mx = Math.abs(dx) >= 1 ? Math.sign(dx) * Math.min(passo, Math.abs(dx)) : 0;
+      const my = mx === 0 ? Math.sign(dy) * Math.min(passo, Math.abs(dy)) : 0;
+      const nx = m.fx + mx;
+      const ny = m.fy + my;
+      if (this.livre(nx - PE_NPC.w / 2, ny - PE_NPC.h, PE_NPC.w, PE_NPC.h, m)) {
+        m.fx = nx;
+        m.fy = ny;
+        m.andando = true;
+        m.passo += dt;
+        if (mx) m.esquerda = mx < 0;
+      } else {
+        m.destino = null; // bloqueado: desiste e espera
+      }
+    }
   }
 
   private ocupadoPorPredio(tx: number, ty: number): boolean {
@@ -304,10 +445,18 @@ export class Motor {
       if (cx === p.x && (cy === p.y || cy === p.y + 1)) return { tipo: 'lugar', lugar: l };
     }
     if (this.bau() !== 'escondido' && Math.abs(cx - BAU.x) <= 1 && Math.abs(cy - BAU.y) <= 1) return { tipo: 'bau' };
-    for (const n of NPCS) {
-      if (Math.abs(cx - n.x) <= 1 && Math.abs(cy - n.y) <= 1) return { tipo: 'npc', npc: n };
+    const jx = this.x + PE.x + PE.w / 2;
+    const jy = this.y + PE.y + PE.h;
+    let perto: Morador | null = null;
+    let menor = 22;
+    for (const m of this.moradores) {
+      const d = Math.hypot(m.fx - jx, m.fy - jy);
+      if (d < menor) {
+        menor = d;
+        perto = m;
+      }
     }
-    return null;
+    return perto ? { tipo: 'npc', npc: perto.npc } : null;
   }
 
   private caixaDoAlvo(a: NonNullable<Alvo>) {
@@ -316,7 +465,8 @@ export class Motor {
       return { x: l.x * TILE, y: l.y * TILE, w: l.w * TILE, h: (l.h + 1) * TILE };
     }
     if (a.tipo === 'bau') return { x: (BAU.x - 1) * TILE, y: (BAU.y - 1) * TILE, w: 3 * TILE, h: 3 * TILE };
-    return { x: (a.npc.x - 1) * TILE, y: (a.npc.y - 1) * TILE, w: 3 * TILE, h: 3 * TILE };
+    const m = this.moradores.find((x) => x.npc.id === a.npc.id)!;
+    return { x: m.fx - TILE * 1.5, y: m.fy - TILE * 2, w: TILE * 3, h: TILE * 2.5 };
   }
 
   // ---------------- câmera e tela ----------------
@@ -362,11 +512,12 @@ export class Motor {
     this.desenharFumaca(agora);
     const estadoBau = this.bau();
     const atores = [
-      ...NPCS.map((n) => ({ y: n.y * TILE, desenhar: () => this.desenharNpc(n, agora) })),
+      ...this.moradores.map((m) => ({ y: m.fy - 1, desenhar: () => this.desenharNpc(m, agora) })),
       ...(estadoBau === 'escondido'
         ? []
-        : [{ y: BAU.y * TILE, desenhar: () => desenharBau(ctx, BAU.x * TILE, BAU.y * TILE, estadoBau === 'aberto', agora) }]),
-      { y: this.y + 4, desenhar: () => this.desenharJogador() },
+        : [{ y: BAU.y * TILE + 14, desenhar: () => desenharBau(ctx, BAU.x * TILE, BAU.y * TILE, estadoBau === 'aberto', agora) }]),
+      { y: this.y + PE.y + PE.h - 1, desenhar: () => this.desenharJogador() },
+      ...(this.pet ? [{ y: this.pet.y - 1, desenhar: () => this.desenharPet() }] : []),
     ].sort((a, b) => a.y - b.y);
     for (const a of atores) a.desenhar();
     ctx.restore();
@@ -450,19 +601,38 @@ export class Motor {
   }
 
   private desenharJogador(): void {
-    const quique = this.andando && !this.reduzido && Math.floor(this.passo * 8) % 2 === 1 ? -1 : 0;
-    const frame = this.frames.get(this.olhandoEsquerda ? 'jogador-esq' : 'jogador');
+    const q = quadro(this.andando && !this.reduzido, this.passo, 3);
+    const frame = this.frames.get(`jogador-${q}${this.olhandoEsquerda ? '-esq' : ''}`);
+    const quique = q === 0 ? 0 : -1;
     this.sombra(this.x + 6, this.y + 16);
     if (frame) this.ctx.drawImage(frame, Math.round(this.x), Math.round(this.y) + quique);
   }
 
-  private desenharNpc(n: Npc, agora: number): void {
-    const px = n.x * TILE + 2;
-    const py = n.y * TILE - 2;
-    const respira = this.reduzido ? 0 : Math.floor(agora / 600) % 2;
-    const frame = this.frames.get(`npc-${n.id}`);
-    this.sombra(px + 6, py + 16);
-    if (frame) this.ctx.drawImage(frame, px, py - respira);
+  private desenharPet(): void {
+    const p = this.pet!;
+    const q = quadro(p.andando && !this.reduzido, p.passo, 2);
+    // desenho do pet olha para a esquerda: espelha quando vai para a direita
+    const frame = this.frames.get(`pet-${q}${p.esquerda ? '' : '-esq'}`);
+    if (!frame) return;
+    this.ctx.fillStyle = 'rgba(0,0,0,.22)';
+    this.ctx.fillRect(Math.round(p.x - 4), Math.round(p.y - 1), 8, 2);
+    this.ctx.drawImage(frame, Math.round(p.x - frame.width / 2), Math.round(p.y - frame.height));
+  }
+
+  private desenharNpc(m: Morador, agora: number): void {
+    const animal = !!m.npc.olhaEsquerda;
+    const total = animal ? 2 : 3;
+    const q = quadro(m.andando && !this.reduzido, m.passo, total);
+    // humanos espelham ao ir para a esquerda; animais (desenhados olhando à esquerda) ao ir para a direita
+    const espelhar = animal ? !m.esquerda : m.esquerda;
+    const frame = this.frames.get(`npc-${m.npc.id}-${q}${espelhar ? '-esq' : ''}`);
+    const quique = m.andando
+      ? (animal || q === 0 ? 0 : -1)
+      : this.reduzido ? 0 : -(Math.floor((agora + m.casaX * 37) / 650) % 2);
+    const px = Math.round(m.fx - m.w / 2);
+    const py = Math.round(m.fy - m.h);
+    this.sombra(m.fx, m.fy + 1);
+    if (frame) this.ctx.drawImage(frame, px, py + quique);
   }
 
   private desenharMarcador(agora: number): void {
@@ -478,8 +648,9 @@ export class Motor {
       mx = BAU.x * TILE + 6;
       my = BAU.y * TILE - 12;
     } else {
-      mx = a.npc.x * TILE + 6;
-      my = a.npc.y * TILE - 14;
+      const m = this.moradores.find((x) => x.npc.id === a.npc.id)!;
+      mx = Math.round(m.fx - 2);
+      my = Math.round(m.fy - m.h - 12);
     }
     this.ctx.fillStyle = '#f2c14e';
     this.ctx.fillRect(mx, my - sobe, 4, 6);
@@ -524,9 +695,14 @@ export class Motor {
   // ---------------- pré-renderização ----------------
 
   private prepararSprites(): void {
-    this.frames.set('jogador', spriteCanvas(this.opcoes.jogador, false));
-    this.frames.set('jogador-esq', spriteCanvas(this.opcoes.jogador, true));
-    for (const n of NPCS) this.frames.set(`npc-${n.id}`, spriteCanvas(this.opcoes.npcs[n.id], false));
+    const guardar = (chave: string, quadros: SpriteDef[]) =>
+      quadros.forEach((q, i) => {
+        this.frames.set(`${chave}-${i}`, spriteCanvas(q, false));
+        this.frames.set(`${chave}-${i}-esq`, spriteCanvas(q, true));
+      });
+    guardar('jogador', quadrosDeCaminhada(this.opcoes.jogador));
+    for (const n of NPCS) guardar(`npc-${n.id}`, n.quadros ?? quadrosDeCaminhada(n.sprite));
+    if (this.opcoes.pet?.length) guardar('pet', this.opcoes.pet);
   }
 
   /** Desenha o cenário fixo uma vez num canvas fora da tela. */
@@ -546,6 +722,13 @@ export class Motor {
 }
 
 // ---------------- funções de desenho ----------------
+
+/** Índice do quadro de caminhada: humanos fazem passo-parado-passo-parado; animais alternam 2 quadros. */
+function quadro(andando: boolean, passo: number, total: number): number {
+  if (!andando) return 0;
+  if (total === 2) return Math.floor(passo * 10) % 2;
+  return [1, 0, 2, 0][Math.floor(passo * 9) % 4];
+}
 
 function mesmoAlvo(a: Alvo, b: Alvo): boolean {
   if (a === null || b === null) return a === b;

@@ -20,3 +20,4 @@ export const conquistas = conquistasJson as Conquista[];
 export const dialogos = dialogosJson as Dialogo[];
 
 export * from './lib/sprites';
+export * from './lib/avatar';

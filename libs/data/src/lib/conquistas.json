@@ -79,6 +79,33 @@
     "secreta": true
   },
   {
+    "id": "conheceu-o-dev",
+    "nome": {
+      "pt": "Conheceu o dev",
+      "en": "Met the dev"
+    },
+    "descricao": {
+      "pt": "Conversou com o próprio Ricardo.",
+      "en": "Talked to Ricardo himself."
+    },
+    "raridade": "rara",
+    "gatilho": "npc:ricardo"
+  },
+  {
+    "id": "amigo-dos-gatos",
+    "nome": {
+      "pt": "Amigo dos gatos",
+      "en": "Cat friend"
+    },
+    "descricao": {
+      "pt": "Fez carinho no gato da vila.",
+      "en": "Petted the village cat."
+    },
+    "raridade": "comum",
+    "gatilho": "npc:gato",
+    "secreta": true
+  },
+  {
     "id": "jornada-completa",
     "nome": {
       "pt": "Jornada completa",

@@ -8,12 +8,12 @@
         "en": "Ah, a traveler! What's your name?"
       },
       {
-        "pt": "Bem-vindo ao Reino do ABC, {visitante}. Procura um dev?",
-        "en": "Welcome to the ABC Realm, {visitante}. Looking for a dev?"
+        "pt": "Bem-vindo ao Reino do ABC, {visitante}! Este é o mundo do Ricardo, um dev full stack.",
+        "en": "Welcome to the ABC Realm, {visitante}! This is the world of Ricardo, a full stack dev."
       },
       {
-        "pt": "Siga até a Forja: lá estão as missões do Ricardo — CondoTrack, MoonDesk e DDhub.",
-        "en": "Head to the Forge: Ricardo's quests are there — CondoTrack, MoonDesk and DDhub."
+        "pt": "Antes de entrar, me mostra como você é. Escolha seu visual!",
+        "en": "Before you go in, show me what you look like. Pick your look!"
       }
     ]
   },
@@ -56,6 +56,94 @@
       {
         "pt": "Quer deixar um recado para o Ricardo? É só salvar o jogo.",
         "en": "Want to leave Ricardo a message? Just save the game."
+      }
+    ]
+  },
+  {
+    "id": "ricardo",
+    "npc": "Ricardo",
+    "falas": [
+      {
+        "pt": "Opa, {visitante}! Eu sou o Ricardo. Seja bem-vindo ao meu portfólio!",
+        "en": "Hey, {visitante}! I'm Ricardo. Welcome to my portfolio!"
+      },
+      {
+        "pt": "Construí este reino inteiro em Angular e NestJS. Cada prédio guarda um pedaço da minha história.",
+        "en": "I built this whole realm with Angular and NestJS. Each building holds a piece of my story."
+      },
+      {
+        "pt": "Na Forja estão meus projetos. Se quiser trocar uma ideia de verdade, me chama na Taverna!",
+        "en": "My projects are in the Forge. If you'd like a real chat, find me at the Tavern!"
+      }
+    ]
+  },
+  {
+    "id": "ferreira",
+    "npc": "Ferreira",
+    "falas": [
+      {
+        "pt": "Bem-vindo à Forja, {visitante}! Aqui o Ricardo martela os projetos até ficarem no ponto.",
+        "en": "Welcome to the Forge, {visitante}! This is where Ricardo hammers his projects into shape."
+      },
+      {
+        "pt": "O CondoTrack já está em produção, o DDhub está no ar e o MoonDesk ainda está no fogo.",
+        "en": "CondoTrack is already in production, DDhub is live and MoonDesk is still in the fire."
+      }
+    ]
+  },
+  {
+    "id": "bibliotecaria",
+    "npc": "Bibliotecária",
+    "falas": [
+      {
+        "pt": "Shhh… brincadeira! Aqui na Biblioteca fica o equipamento do Ricardo.",
+        "en": "Shhh… just kidding! The Library holds Ricardo's equipment."
+      },
+      {
+        "pt": "Angular é a arma principal, NestJS o escudo e PostgreSQL a armadura. E ele ainda estuda ADS!",
+        "en": "Angular is his main weapon, NestJS his shield and PostgreSQL his armor. And he's still studying, too!"
+      }
+    ]
+  },
+  {
+    "id": "doutora",
+    "npc": "Doutora",
+    "falas": [
+      {
+        "pt": "Olá, {visitante}! A Vila da Saúde conta a jornada do Ricardo na telerradiologia.",
+        "en": "Hi, {visitante}! The Health Village tells Ricardo's journey in teleradiology."
+      },
+      {
+        "pt": "DICOM, PACS, RIS, SQL Server… ele cuidou de tudo isso antes de virar dev em tempo integral.",
+        "en": "DICOM, PACS, RIS, SQL Server… he handled all of it before going full-time dev."
+      }
+    ]
+  },
+  {
+    "id": "taverneira",
+    "npc": "Taverneira",
+    "falas": [
+      {
+        "pt": "Chegou na hora certa, {visitante}! Quer deixar um recado pro Ricardo?",
+        "en": "Perfect timing, {visitante}! Want to leave Ricardo a message?"
+      },
+      {
+        "pt": "Entre na Taverna e salve o jogo: a mensagem vai direto pra ele.",
+        "en": "Step into the Tavern and save the game: your message goes straight to him."
+      }
+    ]
+  },
+  {
+    "id": "gato",
+    "npc": "Gato da vila",
+    "falas": [
+      {
+        "pt": "Miau.",
+        "en": "Meow."
+      },
+      {
+        "pt": "(O gato aceitou o carinho. Ele parece aprovar seu visual.)",
+        "en": "(The cat accepted the pet. It seems to approve of your look.)"
       }
     ]
   }
