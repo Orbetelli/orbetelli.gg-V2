@@ -1,0 +1,5 @@
+{
+  "buildCommand": "npx nx build web",
+  "outputDirectory": "dist/apps/web/browser",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}

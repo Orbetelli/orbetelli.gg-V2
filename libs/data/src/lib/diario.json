@@ -1,0 +1,55 @@
+[
+  {
+    "id": "onelaudos",
+    "tipo": "trabalho",
+    "cargo": { "pt": "Analista de Implantação de Sistemas", "en": "Systems Implementation Analyst" },
+    "organizacao": "One Laudos Diagnósticos Médicos",
+    "inicio": "2026-11",
+    "fim": null,
+    "local": { "pt": "São Paulo", "en": "São Paulo, Brazil" },
+    "descricao": {
+      "pt": "Implantação do portal de telerradiologia em novas unidades e suporte ao time. Criei o Onelaudos Tools e um sistema de atendimento com fila, chat, notas internas e login por setor.",
+      "en": "Rolling out the teleradiology portal to new client sites and supporting the team. Built Onelaudos Tools and a support system with queue, chat, internal notes and per-team login."
+    },
+    "tags": ["Implantação", "Supabase", "JavaScript"]
+  },
+  {
+    "id": "condotrack",
+    "tipo": "projeto",
+    "cargo": { "pt": "Cofundador e Dev Full Stack", "en": "Co-founder & Full Stack Developer" },
+    "organizacao": "CondoTrack",
+    "inicio": null,
+    "fim": null,
+    "local": { "pt": "Remoto", "en": "Remote" },
+    "descricao": {
+      "pt": "Do v1 em JS puro com Supabase, RLS e Edge Functions à migração para um monorepo Nx com Angular 21 e NestJS 11, com segurança e LGPD desde o começo.",
+      "en": "From a vanilla JS v1 with Supabase, RLS and Edge Functions to an Nx monorepo with Angular 21 and NestJS 11, with security and LGPD compliance built in."
+    },
+    "tags": ["Angular", "NestJS", "Supabase"]
+  },
+  {
+    "id": "mobilemed",
+    "tipo": "trabalho",
+    "cargo": { "pt": "Suporte e Implantação de TI", "en": "IT Support & Implementation" },
+    "organizacao": "Mobilemed (telerradiologia)",
+    "inicio": "2023-10",
+    "fim": "2026-08",
+    "local": { "pt": "São Paulo", "en": "São Paulo, Brazil" },
+    "descricao": {
+      "pt": "Suporte a sistemas DICOM/PACS/RIS, SQL Server, Oracle e PostgreSQL, servidores Linux e VPN. Criei o Mobilemed Tools e o Painel MobileMed em C#/.NET para monitorar arquivos DICOM e classificar erros.",
+      "en": "Supported DICOM/PACS/RIS systems, SQL Server, Oracle and PostgreSQL, Linux servers and VPN. Built Mobilemed Tools and a C#/.NET panel that monitors DICOM files and classifies errors."
+    },
+    "tags": ["DICOM", "SQL Server", "Linux", "C# / .NET"]
+  },
+  {
+    "id": "ads",
+    "tipo": "estudo",
+    "cargo": { "pt": "Análise e Desenvolvimento de Sistemas", "en": "Systems Analysis & Development" },
+    "organizacao": "Universidade Cruzeiro do Sul",
+    "inicio": null,
+    "fim": null,
+    "local": { "pt": "EAD", "en": "Online" },
+    "descricao": { "pt": "", "en": "" },
+    "tags": []
+  }
+]

@@ -1,0 +1,402 @@
+// Modo rápido: a versão "sem jogo" para recrutador ler em 30 segundos.
+// Mesma paleta do jogo (noite + luar), mas tipografia limpa.
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background: var(--noite);
+  color: var(--luar-texto);
+}
+
+.pagina {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px max(5vw, 16px) 64px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fonte-titulo);
+  line-height: 1.1;
+  margin: 0;
+}
+
+h2 {
+  font-size: clamp(22px, 3vw, 28px);
+  margin-bottom: 16px;
+}
+
+a {
+  color: var(--ceu);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.texto {
+  color: var(--apagado);
+  margin: 0 0 12px;
+}
+
+/* topo */
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.jogar {
+  font-family: var(--fonte-pixel);
+  font-size: 11px;
+  color: var(--ouro);
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.idioma,
+.filtros {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+
+  button {
+    min-height: 36px;
+    min-width: 44px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--apagado);
+  }
+
+  .ativo {
+    background: var(--painel);
+    color: var(--luar-texto);
+  }
+}
+
+/* ficha */
+.ficha {
+  padding: clamp(40px, 8vw, 88px) 0 clamp(32px, 5vw, 56px);
+  border-bottom: 1px solid var(--linha);
+
+  h1 {
+    font-size: clamp(36px, 6vw, 64px);
+    letter-spacing: -0.02em;
+    margin: 10px 0 12px;
+  }
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 14px;
+  color: var(--apagado);
+}
+
+.ponto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--verde);
+}
+
+.titulo {
+  font-size: 18px;
+  color: var(--apagado);
+  margin: 0 0 24px;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 10px;
+  background: var(--luar);
+  color: var(--noite);
+  font-weight: 600;
+  text-decoration: none;
+
+  &.fantasma {
+    background: none;
+    color: var(--luar-texto);
+    border: 1px solid var(--linha);
+  }
+}
+
+/* blocos */
+.bloco {
+  padding: clamp(32px, 5vw, 56px) 0;
+  border-bottom: 1px solid var(--linha);
+}
+
+.duas-colunas {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 56px);
+
+  @media (max-width: 760px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.stack {
+  margin: 0;
+  display: grid;
+  gap: 14px;
+
+  dt {
+    font-size: 13px;
+    color: var(--apagado);
+    margin-bottom: 6px;
+  }
+
+  dd {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}
+
+.tag {
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--painel);
+  border: 1px solid var(--linha);
+  color: var(--apagado);
+}
+
+/* projetos */
+.cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 14px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  border-radius: 14px;
+  background: var(--painel);
+  border: 1px solid var(--linha);
+
+  &.principal {
+    border-color: color-mix(in srgb, var(--luar) 40%, var(--linha));
+  }
+
+  h3 {
+    font-size: 20px;
+  }
+
+  p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--apagado);
+  }
+}
+
+.selo {
+  align-self: flex-start;
+  font-family: var(--fonte-pixel);
+  font-size: 9px;
+  padding: 6px 8px;
+  border: 2px solid currentColor;
+  color: var(--apagado);
+
+  &[data-status='no-ar'],
+  &[data-status='concluida'] { color: var(--verde); }
+  &[data-status='andamento'] { color: var(--ouro); }
+  &[data-status='nova'] { color: var(--ceu); }
+  &[data-status='interna'] { color: var(--violeta); }
+}
+
+.objetivos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  color: var(--apagado);
+
+  li::before {
+    content: '☐ ';
+  }
+
+  li.feito::before {
+    content: '✔ ';
+    color: var(--verde);
+  }
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.links {
+  display: flex;
+  gap: 16px;
+
+  a {
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* diário */
+.linha {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 2px solid var(--linha);
+
+  li {
+    position: relative;
+    padding: 0 0 28px 24px;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: -8px;
+      top: 4px;
+      width: 10px;
+      height: 10px;
+      background: var(--noite);
+      border: 2px solid var(--luar);
+    }
+
+    &[data-tipo='estudo']::before {
+      border-color: var(--ceu);
+    }
+  }
+
+  h3 {
+    font-size: 18px;
+  }
+}
+
+.quando {
+  font-size: 13px;
+  color: var(--apagado);
+  margin: 0 0 4px;
+}
+
+.org {
+  color: var(--luar);
+  font-weight: 600;
+  margin: 2px 0 8px;
+}
+
+/* contato */
+.contato {
+  border-bottom: 0;
+}
+
+.email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 20px;
+
+  a {
+    overflow-wrap: anywhere;
+  }
+}
+
+.copiar {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid var(--linha);
+  background: none;
+  color: var(--apagado);
+}
+
+.rodape {
+  margin-top: 32px;
+  font-size: 13px;
+  color: var(--apagado);
+}
+
+/* evolução do portfólio */
+.versoes {
+  margin-top: 36px;
+
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  li {
+    flex: 1 1 260px;
+    padding: 14px 16px;
+    border: 1px solid var(--linha);
+    border-radius: 12px;
+    background: var(--painel);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+  }
+
+  a,
+  strong {
+    font-weight: 600;
+  }
+
+  .aqui {
+    font-size: 13px;
+    color: var(--verde);
+  }
+
+  .desc {
+    flex-basis: 100%;
+    font-size: 14px;
+    color: var(--apagado);
+  }
+}

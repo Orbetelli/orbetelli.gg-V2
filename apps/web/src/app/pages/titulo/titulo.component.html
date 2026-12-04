@@ -1,0 +1,61 @@
+<div class="cena" aria-hidden="true">
+  @for (e of estrelas; track $index) {
+    <span class="estrela" [style.left.%]="e.x" [style.top.%]="e.y" [style.animation-delay.s]="e.atraso" [style.animation-duration.s]="e.duracao"></span>
+  }
+
+  <div class="lua"><span class="cratera c1"></span><span class="cratera c2"></span></div>
+
+  <div class="nuvens">
+    <span></span><span class="baixa"></span><span></span><span></span><span class="baixa"></span><span></span>
+  </div>
+
+  <div class="cidade">
+    @for (p of predios; track $index; let i = $index) {
+      <div class="predio" [style.width.px]="p.largura" [style.height.px]="p.altura">
+        @for (j of p.janelas; track $index) {
+          <span class="janela" [class.pisca]="j.pisca" [style.left.%]="j.x" [style.top.px]="j.y" [style.animation-delay.s]="j.atraso"></span>
+        }
+        @if (i === 2) {
+          <div class="heroi"><app-sprite [sprite]="ricardo" [escala]="5" /></div>
+        }
+      </div>
+    }
+  </div>
+</div>
+
+<header class="topo">
+  <a class="v1" href="https://orbetelli.dev" target="_blank" rel="noopener" (click)="verV1(); $event.stopPropagation()">v1 · orbetelli.dev</a>
+  <div class="idioma" role="group" aria-label="Idioma / Language" (click)="$event.stopPropagation()">
+    <button type="button" [class.ativo]="idioma.atual() === 'pt'" (click)="idioma.alternar('pt')">PT</button>
+    <button type="button" [class.ativo]="idioma.atual() === 'en'" (click)="idioma.alternar('en')">EN</button>
+  </div>
+</header>
+
+<main class="centro">
+  <p class="rotulo-pixel subtitulo">— {{ idioma.atual() === 'pt' ? 'A Jornada do Dev' : "The Dev's Journey" }} —</p>
+  <h1>RICARDO<br />ORBETELLI</h1>
+  <p class="titulo">{{ t(perfil.titulo) }} · {{ perfil.local }}</p>
+
+  @if (iniciado()) {
+    <nav class="menu painel" [attr.aria-label]="idioma.atual() === 'pt' ? 'Menu inicial' : 'Main menu'" (click)="$event.stopPropagation()">
+      @for (o of opcoes(); track o.id; let i = $index) {
+        @if (o.rota) {
+          <a #opcao [routerLink]="o.rota" [class.ativa]="selecionada() === i" (focus)="selecionada.set(i)" (mouseenter)="focar(i)">
+            <span class="seta" aria-hidden="true">▶</span>{{ t(o.rotulo) }}
+          </a>
+        } @else {
+          <a #opcao [href]="o.href" target="_blank" rel="noopener" [class.ativa]="selecionada() === i" (focus)="selecionada.set(i)" (mouseenter)="focar(i)">
+            <span class="seta" aria-hidden="true">▶</span>{{ t(o.rotulo) }}
+          </a>
+        }
+      }
+    </nav>
+    <p class="dica">{{ dica() }}</p>
+  } @else {
+    <button type="button" class="start rotulo-pixel" (click)="iniciar(); $event.stopPropagation()">
+      {{ idioma.atual() === 'pt' ? 'PRESSIONE START' : 'PRESS START' }}
+    </button>
+  }
+</main>
+
+<p class="assinatura">© 2026 · {{ idioma.atual() === 'pt' ? 'feito em Angular' : 'made with Angular' }}</p>

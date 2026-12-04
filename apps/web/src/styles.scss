@@ -1,1 +1,100 @@
-/* You can add global styles to this file, and also import other style files */
+// Paleta do jogo — usada por todas as telas.
+:root {
+  color-scheme: dark;
+  --noite: #0e0f1a;
+  --painel: #1b1d33;
+  --linha: #2c2f4a;
+  --luar: #efe4c8;
+  --luar-texto: #efe9dc;
+  --apagado: #b4afc4;
+  --ceu: #8fc7ff;
+  --ouro: #f2c14e;
+  --verde: #5fd59a;
+  --violeta: #b39dff;
+  --roxo: #5c3b7a;
+
+  --fonte-texto: 'Inter', system-ui, sans-serif;
+  --fonte-titulo: 'Sora', 'Inter', sans-serif;
+  --fonte-pixel: 'Press Start 2P', monospace;
+  --fonte-jogo: 'Pixelify Sans', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--noite);
+  color: var(--luar-texto);
+  font: 16px/1.6 var(--fonte-texto);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ceu);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+// ---------- Peças de JRPG (usadas em todas as telas do jogo) ----------
+:root {
+  --painel-2: #14152a;
+}
+
+.painel {
+  background: var(--painel);
+  color: var(--luar-texto);
+  border: 4px solid var(--luar);
+  box-shadow: 0 0 0 4px var(--noite), 8px 8px 0 4px var(--roxo);
+}
+
+.rotulo-pixel {
+  font: 400 11px/1.6 var(--fonte-pixel);
+  letter-spacing: 0;
+}
+
+.btn-pixel {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 18px;
+  font: 400 12px var(--fonte-pixel);
+  background: var(--ouro);
+  color: var(--noite);
+  border: 0;
+  box-shadow: 4px 4px 0 var(--roxo);
+  text-decoration: none;
+  cursor: pointer;
+
+  &.fantasma {
+    background: none;
+    color: var(--luar);
+    border: 2px solid var(--luar);
+    box-shadow: none;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

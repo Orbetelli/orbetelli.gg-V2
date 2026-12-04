@@ -1,0 +1,130 @@
+<div class="pagina">
+  <header class="topo">
+    <a routerLink="/" class="jogar">▶ {{ t(ui.jogar) }}</a>
+    <div class="idioma" role="group" aria-label="Idioma / Language">
+      <button type="button" [class.ativo]="idioma.atual() === 'pt'" (click)="idioma.alternar('pt')">PT</button>
+      <button type="button" [class.ativo]="idioma.atual() === 'en'" (click)="idioma.alternar('en')">EN</button>
+    </div>
+  </header>
+
+  <!-- FICHA -->
+  <section class="ficha">
+    <p class="status"><span class="ponto"></span>{{ t(perfil.disponibilidade) }}</p>
+    <h1>{{ perfil.nomeCompleto }}</h1>
+    <p class="titulo">{{ t(perfil.titulo) }} · {{ perfil.local }}</p>
+    <div class="acoes">
+      <a class="botao" [href]="t(perfil.curriculo)" target="_blank" rel="noopener">{{ t(ui.curriculo) }}</a>
+      <a class="botao fantasma" [href]="perfil.contatos.linkedin" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="botao fantasma" [href]="perfil.contatos.github" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+
+  <!-- SOBRE + STACK -->
+  <section class="bloco duas-colunas">
+    <div>
+      <h2>{{ t(ui.sobre) }}</h2>
+      @for (paragrafo of perfil.resumo; track $index) {
+        <p class="texto">{{ t(paragrafo) }}</p>
+      }
+    </div>
+    <div>
+      <h2>{{ t(ui.stack) }}</h2>
+      <dl class="stack">
+        @for (g of perfil.stack; track g.grupo.pt) {
+          <div>
+            <dt>{{ t(g.grupo) }}</dt>
+            <dd>
+              @for (item of g.itens; track item) {
+                <span class="tag">{{ item }}</span>
+              }
+            </dd>
+          </div>
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- PROJETOS -->
+  <section class="bloco">
+    <div class="cabecalho">
+      <h2>{{ t(ui.missoes) }}</h2>
+      <div class="filtros" role="group">
+        @for (f of filtros; track f) {
+          <button type="button" [class.ativo]="filtro() === f" (click)="filtro.set(f)">{{ t(ui[f]) }}</button>
+        }
+      </div>
+    </div>
+
+    <div class="cards">
+      @for (m of missoesVisiveis(); track m.id) {
+        <article class="card" [class.principal]="m.tipo === 'principal'">
+          <span class="selo" [attr.data-status]="m.status">{{ status(m) }}</span>
+          <h3>{{ m.nome }}</h3>
+          <p>{{ t(m.resumo) }}</p>
+          <ul class="objetivos">
+            @for (o of m.objetivos; track $index) {
+              <li [class.feito]="o.feito">{{ t(o.texto) }}</li>
+            }
+          </ul>
+          <div class="tags">
+            @for (tag of m.tags; track tag) {
+              <span class="tag">{{ tag }}</span>
+            }
+          </div>
+          @if (m.links.site || m.links.codigo) {
+            <div class="links">
+              @if (m.links.site) {
+                <a [href]="m.links.site" target="_blank" rel="noopener">{{ t(ui.site) }}</a>
+              }
+              @if (m.links.codigo) {
+                <a [href]="m.links.codigo" target="_blank" rel="noopener">{{ t(ui.codigo) }}</a>
+              }
+            </div>
+          }
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- DIÁRIO -->
+  <section class="bloco">
+    <h2>{{ t(ui.diario) }}</h2>
+    <ol class="linha">
+      @for (e of diario; track e.id) {
+        <li [attr.data-tipo]="e.tipo">
+          <p class="quando">{{ periodo(e) }} · {{ t(e.local) }}</p>
+          <h3>{{ t(e.cargo) }}</h3>
+          <p class="org">{{ e.organizacao }}</p>
+          @if (t(e.descricao)) {
+            <p class="texto">{{ t(e.descricao) }}</p>
+          }
+        </li>
+      }
+    </ol>
+  </section>
+
+  <!-- CONTATO -->
+  <footer class="bloco contato">
+    <h2>{{ t(ui.contato) }}</h2>
+    <p class="email">
+      <a [href]="'mailto:' + perfil.contatos.email">{{ perfil.contatos.email }}</a>
+      <button type="button" class="copiar" (click)="copiarEmail()">{{ copiado() ? t(ui.copiado) : t(ui.copiar) }}</button>
+    </p>
+    <nav class="versoes" [attr.aria-label]="t(ui.evolucao)">
+      <p class="quando">{{ t(ui.evolucao) }}</p>
+      <ol>
+        @for (v of perfil.versoes; track v.id; let ultima = $last) {
+          <li>
+            @if (ultima) {
+              <strong>{{ v.nome }}</strong> <span class="aqui">● {{ t(ui.voceEsta) }}</span>
+            } @else {
+              <a [href]="v.url" target="_blank" rel="noopener">{{ v.nome }}</a>
+            }
+            <span class="desc">{{ t(v.descricao) }}</span>
+          </li>
+        }
+      </ol>
+    </nav>
+    <p class="rodape">© 2026 {{ perfil.nomeCompleto }}</p>
+  </footer>
+</div>

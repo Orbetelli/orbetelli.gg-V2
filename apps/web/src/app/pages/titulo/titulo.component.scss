@@ -1,0 +1,279 @@
+:host {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(#0e0f1a 0%, #1b1d33 62%, #2b2448 100%);
+  font-family: var(--fonte-jogo);
+  color: var(--luar);
+}
+
+/* ---------- cenário ---------- */
+.cena {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.estrela {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #fff;
+  opacity: 0.25;
+  animation: brilho 3s infinite;
+}
+
+@keyframes brilho {
+  50% {
+    opacity: 1;
+  }
+}
+
+.lua {
+  position: absolute;
+  right: 8%;
+  top: 9%;
+  width: 120px;
+  height: 120px;
+  background: var(--luar);
+  box-shadow: 0 0 60px rgba(239, 228, 200, 0.25);
+  clip-path: polygon(25% 0, 75% 0, 75% 8%, 92% 8%, 92% 25%, 100% 25%, 100% 75%, 92% 75%, 92% 92%, 75% 92%, 75% 100%, 25% 100%, 25% 92%, 8% 92%, 8% 75%, 0 75%, 0 25%, 8% 25%, 8% 8%, 25% 8%);
+}
+
+.cratera {
+  position: absolute;
+  background: #d3c59f;
+
+  &.c1 { left: 24px; top: 32px; width: 16px; height: 16px; }
+  &.c2 { left: 66px; top: 62px; width: 24px; height: 24px; }
+}
+
+.nuvens {
+  position: absolute;
+  left: 0;
+  top: 30%;
+  display: flex;
+  gap: 260px;
+  animation: vento 70s linear infinite;
+
+  span {
+    width: 200px;
+    height: 24px;
+    background: #25264a;
+    flex: none;
+  }
+
+  .baixa {
+    width: 140px;
+    margin-top: 60px;
+  }
+}
+
+@keyframes vento {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.cidade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.predio {
+  position: relative;
+  flex: none;
+  background: #161730;
+
+  &:nth-child(odd) {
+    background: #1a1b36;
+  }
+}
+
+.janela {
+  position: absolute;
+  width: 8px;
+  height: 10px;
+  background: var(--ouro);
+  opacity: 0.8;
+
+  &.pisca {
+    opacity: 0.15;
+    animation: janela 6s infinite;
+  }
+}
+
+@keyframes janela {
+  40%,
+  80% {
+    opacity: 0.85;
+  }
+}
+
+.heroi {
+  position: absolute;
+  left: 20px;
+  bottom: 100%;
+  animation: respira 1.4s steps(2) infinite;
+}
+
+@keyframes respira {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* ---------- interface ---------- */
+.topo {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px max(4vw, 16px);
+}
+
+.v1 {
+  font-size: 16px;
+  color: var(--apagado);
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+
+  &:hover {
+    color: var(--luar);
+  }
+}
+
+.idioma {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border: 2px solid var(--linha);
+
+  button {
+    min-width: 44px;
+    min-height: 36px;
+    border: 0;
+    background: none;
+    color: var(--apagado);
+    font: 400 10px var(--fonte-pixel);
+    cursor: pointer;
+  }
+
+  .ativo {
+    background: var(--painel);
+    color: var(--luar);
+  }
+}
+
+.centro {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+  padding: 4vh 16px 240px;
+}
+
+.subtitulo {
+  margin: 0;
+  color: var(--ceu);
+}
+
+h1 {
+  margin: 0;
+  font: 400 clamp(30px, 6vw, 60px) / 1.2 var(--fonte-pixel);
+  color: var(--luar);
+  text-shadow: 6px 6px 0 var(--roxo);
+}
+
+.titulo {
+  margin: 0 0 10px;
+  font-size: 22px;
+  color: #c9c3b2;
+}
+
+.start {
+  margin-top: 24px;
+  min-height: 48px;
+  padding: 0 20px;
+  background: none;
+  border: 0;
+  color: var(--luar);
+  cursor: pointer;
+  animation: piscar 1.2s steps(1) infinite;
+}
+
+@keyframes piscar {
+  50% {
+    opacity: 0;
+  }
+}
+
+.menu {
+  width: min(340px, 100%);
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    font: 400 13px var(--fonte-pixel);
+    color: #c9c3b2;
+    text-decoration: none;
+    outline: none;
+  }
+
+  .seta {
+    visibility: hidden;
+    color: var(--ouro);
+  }
+
+  .ativa {
+    color: var(--luar);
+
+    .seta {
+      visibility: visible;
+      animation: seta 0.8s steps(2) infinite;
+    }
+  }
+}
+
+@keyframes seta {
+  50% {
+    transform: translateX(5px);
+  }
+}
+
+.dica {
+  margin: 0;
+  font-size: 16px;
+  color: var(--apagado);
+}
+
+.assinatura {
+  position: absolute;
+  z-index: 2;
+  right: 16px;
+  bottom: 12px;
+  margin: 0;
+  font-size: 15px;
+  color: #8a85a3;
+}

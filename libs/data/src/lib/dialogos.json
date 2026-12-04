@@ -1,0 +1,25 @@
+[
+  {
+    "id": "boas-vindas",
+    "npc": "Guia da Vila",
+    "falas": [
+      { "pt": "Ah, um viajante! Qual é o seu nome?", "en": "Ah, a traveler! What's your name?" },
+      { "pt": "Bem-vindo ao Reino do ABC, {visitante}. Procura um dev?", "en": "Welcome to the ABC Realm, {visitante}. Looking for a dev?" },
+      { "pt": "Siga até a Forja: lá estão as missões do Ricardo — CondoTrack, MoonDesk e DDhub.", "en": "Head to the Forge: Ricardo's quests are there — CondoTrack, MoonDesk and DDhub." }
+    ]
+  },
+  {
+    "id": "forja",
+    "npc": "Ferreira",
+    "falas": [
+      { "pt": "Aqui se forjam os projetos, {visitante}. Escolha uma missão para ver os detalhes.", "en": "Projects are forged here, {visitante}. Pick a quest to see the details." }
+    ]
+  },
+  {
+    "id": "taverna",
+    "npc": "Taverneira",
+    "falas": [
+      { "pt": "Quer deixar um recado para o Ricardo? É só salvar o jogo.", "en": "Want to leave Ricardo a message? Just save the game." }
+    ]
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "id": "condotrack",
+    "nome": "CondoTrack",
+    "tipo": "principal",
+    "status": "no-ar",
+    "resumo": {
+      "pt": "Plataforma de gestão de condomínios em produção, da qual sou cofundador. Quatro perfis — porteiro, morador, síndico e admin — com regras de acesso por papel.",
+      "en": "Condominium management platform in production, which I co-founded. Four roles — doorman, resident, manager and admin — with role-based access."
+    },
+    "objetivos": [
+      { "texto": { "pt": "Lançar o v1 em JS puro com Supabase, RLS e Edge Functions", "en": "Ship v1 in vanilla JS with Supabase, RLS and Edge Functions" }, "feito": true },
+      { "texto": { "pt": "Migrar para um monorepo Nx com Angular 21 e NestJS 11", "en": "Migrate to an Nx monorepo with Angular 21 and NestJS 11" }, "feito": true },
+      { "texto": { "pt": "Segurança e LGPD desde o começo", "en": "Security and LGPD compliance from day one" }, "feito": true }
+    ],
+    "recompensa": { "pt": "Experiência de produto real em produção", "en": "Real product experience in production" },
+    "tags": ["Angular", "NestJS", "Nx", "Supabase", "RLS", "LGPD"],
+    "links": { "site": null, "codigo": "https://github.com/Orbetelli/condotrack-v2" }
+  },
+  {
+    "id": "moondesk",
+    "nome": "MoonDesk",
+    "tipo": "principal",
+    "status": "andamento",
+    "resumo": {
+      "pt": "Helpdesk SaaS para pequenas e médias empresas, nascido da experiência com o atendimento da One Laudos. Multiempresa, com painel da plataforma, gestor e atendentes, e planos com nomes das fases da lua.",
+      "en": "Helpdesk SaaS for small and mid-sized businesses, born from building One Laudos' support system. Multi-tenant, with platform, manager and agent panels, and pricing plans named after moon phases."
+    },
+    "objetivos": [
+      { "texto": { "pt": "Painel em Nx com Angular e NestJS", "en": "Nx panel with Angular and NestJS" }, "feito": true },
+      { "texto": { "pt": "Atalhos criados pelo cliente e SLA por cor até o alarme", "en": "Customer-made shortcuts and color-coded SLA alarms" }, "feito": false },
+      { "texto": { "pt": "Primeira cliente-piloto usando", "en": "First pilot customer onboard" }, "feito": false }
+    ],
+    "recompensa": { "pt": "Primeiro produto próprio à venda", "en": "My first product for sale" },
+    "tags": ["Nx", "Angular", "NestJS", "Neon", "Vercel"],
+    "links": { "site": null, "codigo": "https://github.com/Orbetelli/moondesk" }
+  },
+  {
+    "id": "ddhub",
+    "nome": "DDhub",
+    "tipo": "principal",
+    "status": "no-ar",
+    "resumo": {
+      "pt": "Portal brasileiro de Deadlock no estilo HLTV/VLR: heróis, builds e guias em português para quem está chegando ao jogo, e o lado competitivo do cenário.",
+      "en": "Brazilian Deadlock hub in the style of HLTV/VLR: heroes, builds and guides in Portuguese for new players, plus the competitive scene."
+    },
+    "objetivos": [
+      { "texto": { "pt": "Heróis e guia de como jogar, com dados da Deadlock API", "en": "Heroes and how-to-play guide, with Deadlock API data" }, "feito": true },
+      { "texto": { "pt": "“Ao vivo agora” com criadores BR via Twitch", "en": "“Live now” for Brazilian creators via Twitch" }, "feito": true },
+      { "texto": { "pt": "Login com Steam e Discord", "en": "Steam and Discord login" }, "feito": false }
+    ],
+    "recompensa": { "pt": "Uma casa para a comunidade BR de Deadlock", "en": "A home for the Brazilian Deadlock community" },
+    "tags": ["Angular", "NestJS", "Supabase", "Twitch API", "Render"],
+    "links": { "site": "https://ddhub-br.vercel.app", "codigo": "https://github.com/Orbetelli/ddhub" }
+  },
+  {
+    "id": "onelaudos-tools",
+    "nome": "Onelaudos Tools",
+    "tipo": "secundaria",
+    "status": "interna",
+    "resumo": {
+      "pt": "Central do time de Implantação da One Laudos: geradores de senha e assinatura (com removedor de fundo), tutoriais do portal, padronização, painel de contratos e um sistema de atendimento estilo Chatwoot.",
+      "en": "Hub for One Laudos' implementation team: password and signature generators (with background removal), portal tutorials, standards, a contracts panel and a Chatwoot-style support system."
+    },
+    "objetivos": [
+      { "texto": { "pt": "Geradores, tutoriais e padronização", "en": "Generators, tutorials and standards" }, "feito": true },
+      { "texto": { "pt": "Atendimento com fila, chat, notas internas e login por setor", "en": "Support with queue, chat, internal notes and per-team login" }, "feito": true },
+      { "texto": { "pt": "Painel de contratos para o comercial", "en": "Contracts panel for sales" }, "feito": false }
+    ],
+    "recompensa": { "pt": "Time de implantação mais rápido", "en": "A faster implementation team" },
+    "tags": ["HTML/CSS/JS", "Supabase", "GitHub Pages"],
+    "links": { "site": null, "codigo": null }
+  },
+  {
+    "id": "vaga-match",
+    "nome": "VagaMatch",
+    "tipo": "secundaria",
+    "status": "nova",
+    "resumo": {
+      "pt": "Cola o link de uma vaga e o app lê o anúncio, explica tarefas e requisitos, calcula o ATS score e adapta o currículo para chegar perto de 100%.",
+      "en": "Paste a job link and the app reads the posting, explains tasks and requirements, scores ATS fit and tailors the résumé toward 100%."
+    },
+    "objetivos": [
+      { "texto": { "pt": "Ler a vaga com Jina Reader", "en": "Read the posting with Jina Reader" }, "feito": true },
+      { "texto": { "pt": "Calcular o ATS score com Groq", "en": "Score ATS fit with Groq" }, "feito": true },
+      { "texto": { "pt": "Currículo adaptado perto de 100%", "en": "Tailored résumé close to 100%" }, "feito": false }
+    ],
+    "recompensa": { "pt": "Mais chances em processos seletivos", "en": "Better odds in hiring processes" },
+    "tags": ["Node.js", "Groq API", "Jina Reader"],
+    "links": { "site": null, "codigo": "https://github.com/Orbetelli/vaga-match" }
+  },
+  {
+    "id": "englishai",
+    "nome": "EnglishAI",
+    "tipo": "secundaria",
+    "status": "andamento",
+    "resumo": {
+      "pt": "Plataforma para aprender inglês com tutor de IA: correção de escrita, exercícios gerados sem repetição e conversa por voz — numa stack diferente da minha, de propósito.",
+      "en": "English-learning platform with an AI tutor: writing correction, non-repeating generated exercises and voice conversation — on a deliberately different stack."
+    },
+    "objetivos": [
+      { "texto": { "pt": "Front em React, TypeScript e Tailwind", "en": "Front-end in React, TypeScript and Tailwind" }, "feito": true },
+      { "texto": { "pt": "API em FastAPI com exercícios gerados pela IA", "en": "FastAPI back-end with AI-generated exercises" }, "feito": true },
+      { "texto": { "pt": "Conversa por voz", "en": "Voice conversation" }, "feito": false }
+    ],
+    "recompensa": { "pt": "Uma stack nova e inglês afiado", "en": "A new stack and sharper English" },
+    "tags": ["React", "TypeScript", "FastAPI", "PostgreSQL", "Groq"],
+    "links": { "site": null, "codigo": null }
+  },
+  {
+    "id": "bicharia",
+    "nome": "BicharIA",
+    "tipo": "secundaria",
+    "status": "concluida",
+    "resumo": {
+      "pt": "IA do mundo animal: tira dúvidas sobre cães, gatos, aves, répteis e mais, com respostas em streaming, fotos dinâmicas e modo emergência para pets.",
+      "en": "An AI for the animal world: answers questions about dogs, cats, birds, reptiles and more, with streamed answers, dynamic photos and a pet emergency mode."
+    },
+    "objetivos": [
+      { "texto": { "pt": "Chat com Groq em streaming (SSE)", "en": "Streaming Groq chat (SSE)" }, "feito": true },
+      { "texto": { "pt": "Fotos dinâmicas via Unsplash", "en": "Dynamic photos via Unsplash" }, "feito": true },
+      { "texto": { "pt": "Modo emergência para pets", "en": "Pet emergency mode" }, "feito": true }
+    ],
+    "recompensa": { "pt": "Integração com IA na prática", "en": "Hands-on AI integration" },
+    "tags": ["Groq API", "SSE", "Serverless", "Unsplash API"],
+    "links": { "site": null, "codigo": null }
+  },
+  {
+    "id": "mobilemed-tools",
+    "nome": "Mobilemed Tools",
+    "tipo": "secundaria",
+    "status": "interna",
+    "resumo": {
+      "pt": "Kit de suporte da Mobilemed: inspetor DICOM, gerador de DICOM sintético, validador de XML, diagnóstico com IA e gerador de assinaturas.",
+      "en": "Mobilemed's support toolkit: DICOM inspector, synthetic DICOM generator, XML validator, AI diagnostics and signature generator."
+    },
+    "objetivos": [
+      { "texto": { "pt": "Inspetor e gerador de DICOM", "en": "DICOM inspector and generator" }, "feito": true },
+      { "texto": { "pt": "Validador de XML e diagnóstico com IA", "en": "XML validator and AI diagnostics" }, "feito": true },
+      { "texto": { "pt": "Redesign com tema claro e escuro", "en": "Redesign with light and dark themes" }, "feito": true }
+    ],
+    "recompensa": { "pt": "Domínio de DICOM/PACS", "en": "DICOM/PACS mastery" },
+    "tags": ["JavaScript", "DICOM", "Groq API", "Vercel"],
+    "links": { "site": null, "codigo": null }
+  }
+]

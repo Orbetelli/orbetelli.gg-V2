@@ -1,13 +1,10 @@
 import { Component } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { NxWelcome } from './nx-welcome';
+import { RouterOutlet } from '@angular/router';
+import { ConquistaToastComponent } from './shared/conquista-toast.component';
 
 @Component({
-  imports: [NxWelcome, RouterModule],
   selector: 'app-root',
-  templateUrl: './app.html',
-  styleUrl: './app.scss',
+  imports: [RouterOutlet, ConquistaToastComponent],
+  template: `<router-outlet /><app-conquista-toast />`,
 })
-export class App {
-  protected title = 'web';
-}
+export class App {}

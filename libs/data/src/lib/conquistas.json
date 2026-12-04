@@ -1,0 +1,93 @@
+[
+  {
+    "id": "primeiro-passo",
+    "nome": {
+      "pt": "Primeiro passo",
+      "en": "First step"
+    },
+    "descricao": {
+      "pt": "Começou um novo jogo.",
+      "en": "Started a new game."
+    },
+    "raridade": "comum",
+    "gatilho": "jogo:iniciado"
+  },
+  {
+    "id": "explorador",
+    "nome": {
+      "pt": "Explorador do Reino",
+      "en": "Realm explorer"
+    },
+    "descricao": {
+      "pt": "Visitou todos os lugares do mapa.",
+      "en": "Visited every place on the map."
+    },
+    "raridade": "rara",
+    "gatilho": "mapa:todos-os-lugares"
+  },
+  {
+    "id": "leitor-de-missoes",
+    "nome": {
+      "pt": "Leitor de missões",
+      "en": "Quest reader"
+    },
+    "descricao": {
+      "pt": "Abriu todas as missões principais.",
+      "en": "Opened every main quest."
+    },
+    "raridade": "rara",
+    "gatilho": "missoes:principais-lidas"
+  },
+  {
+    "id": "papo-com-o-guia",
+    "nome": {
+      "pt": "Papo com o Guia",
+      "en": "Chat with the Guide"
+    },
+    "descricao": {
+      "pt": "Fez uma pergunta ao Guia da Vila.",
+      "en": "Asked the Village Guide a question."
+    },
+    "raridade": "comum",
+    "gatilho": "npc:pergunta"
+  },
+  {
+    "id": "viajante-do-tempo",
+    "nome": {
+      "pt": "Viajante do tempo",
+      "en": "Time traveler"
+    },
+    "descricao": {
+      "pt": "Visitou a v1 do portfólio e viu a evolução.",
+      "en": "Visited portfolio v1 and saw how it evolved."
+    },
+    "raridade": "rara",
+    "gatilho": "link:v1"
+  },
+  {
+    "id": "matador-de-bugs",
+    "nome": {
+      "pt": "Deploy de sexta sobrevivido",
+      "en": "Survived a Friday deploy"
+    },
+    "descricao": {
+      "pt": "Venceu o Bug selvagem.",
+      "en": "Defeated the wild Bug."
+    },
+    "raridade": "epica",
+    "gatilho": "batalha:vitoria"
+  },
+  {
+    "id": "jornada-completa",
+    "nome": {
+      "pt": "Jornada completa",
+      "en": "Journey complete"
+    },
+    "descricao": {
+      "pt": "Destravou todas as conquistas — o Salvar jogo está liberado.",
+      "en": "Unlocked every achievement — Save game is now open."
+    },
+    "raridade": "lendaria",
+    "gatilho": "conquistas:todas"
+  }
+]

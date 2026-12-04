@@ -1,0 +1,123 @@
+{
+  "nome": "Ricardo",
+  "nomeCompleto": "Ricardo Orbetelli de Freitas",
+  "titulo": {
+    "pt": "Full Stack Developer",
+    "en": "Full Stack Developer"
+  },
+  "classe": {
+    "pt": "Full Stack · Nível 3 (anos de TI)",
+    "en": "Full Stack · Level 3 (years in IT)"
+  },
+  "local": "São Bernardo do Campo, SP",
+  "disponibilidade": {
+    "pt": "Aberto a novas oportunidades · remoto ou híbrido (SP/ABC)",
+    "en": "Open to new opportunities · remote or hybrid (São Paulo)"
+  },
+  "resumo": [
+    {
+      "pt": "Angular e NestJS no dia a dia, com raízes em suporte e implantação de sistemas de saúde. Comecei na Mobilemed (telerradiologia) cuidando de servidores Linux, SQL Server, Oracle, PostgreSQL e integrações DICOM/PACS/RIS — e foi ali que comecei a programar as ferramentas que faltavam para o time.",
+      "en": "Angular and NestJS day to day, with roots in healthcare systems support and implementation. I started at Mobilemed (teleradiology) handling Linux servers, SQL Server, Oracle, PostgreSQL and DICOM/PACS/RIS integrations — which is where I started coding the tools the team was missing."
+    },
+    {
+      "pt": "Hoje sou Analista de Implantação de Sistemas na One Laudos, onde criei o Onelaudos Tools e um sistema de atendimento próprio. Também sou cofundador do CondoTrack, SaaS de condomínios em produção, e curso Análise e Desenvolvimento de Sistemas na Cruzeiro do Sul.",
+      "en": "Today I'm a Systems Implementation Analyst at One Laudos, where I built Onelaudos Tools and an in-house support system. I'm also co-founder of CondoTrack, a condominium SaaS in production, and I study Systems Analysis & Development at Cruzeiro do Sul."
+    }
+  ],
+  "contatos": {
+    "email": "ricardoorbetelli@gmail.com",
+    "github": "https://github.com/Orbetelli",
+    "linkedin": "https://www.linkedin.com/in/ricardo-orbetelli"
+  },
+  "curriculo": {
+    "pt": "/cv/ricardo-orbetelli-curriculo-pt.pdf",
+    "en": "/cv/ricardo-orbetelli-resume-en.pdf"
+  },
+  "stack": [
+    {
+      "grupo": {
+        "pt": "Front-end",
+        "en": "Front-end"
+      },
+      "itens": [
+        "Angular",
+        "TypeScript",
+        "React",
+        "HTML/CSS/JS",
+        "Tailwind"
+      ]
+    },
+    {
+      "grupo": {
+        "pt": "Back-end",
+        "en": "Back-end"
+      },
+      "itens": [
+        "NestJS",
+        "Node.js",
+        "C# / .NET",
+        "FastAPI (estudando)",
+        "Nx"
+      ]
+    },
+    {
+      "grupo": {
+        "pt": "Dados",
+        "en": "Data"
+      },
+      "itens": [
+        "PostgreSQL",
+        "Supabase",
+        "Neon",
+        "SQL Server",
+        "Oracle"
+      ]
+    },
+    {
+      "grupo": {
+        "pt": "IA e infra",
+        "en": "AI & infra"
+      },
+      "itens": [
+        "Groq API",
+        "Vercel",
+        "Render",
+        "Linux",
+        "AWS Cognito"
+      ]
+    },
+    {
+      "grupo": {
+        "pt": "Saúde",
+        "en": "Healthcare"
+      },
+      "itens": [
+        "DICOM",
+        "PACS",
+        "RIS",
+        "Worklist",
+        "Telerradiologia"
+      ]
+    }
+  ],
+  "versoes": [
+    {
+      "id": "v1",
+      "nome": "v1 · orbetelli.dev",
+      "url": "https://orbetelli.dev",
+      "descricao": {
+        "pt": "HTML, CSS e JS puro · tema fases da lua",
+        "en": "Plain HTML, CSS and JS · moon phases theme"
+      }
+    },
+    {
+      "id": "v2",
+      "nome": "v2 · orbetelli.gg",
+      "url": "https://orbetelli.gg",
+      "descricao": {
+        "pt": "Angular + NestJS · JRPG com mundo vivo e NPC com IA",
+        "en": "Angular + NestJS · JRPG with a living world and an AI NPC"
+      }
+    }
+  ]
+}
