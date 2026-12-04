@@ -15,8 +15,8 @@ export const spriteRicardo: SpriteDef = {
     E: '#151515', // olhos
     M: '#b36b4f', // boca
     C: '#efe4c8', // moletom (luar)
-    L: '#1b1d33', // detalhe do moletom
-    P: '#3a3f6b', // calça
+    L: '#1b1d33', // a aranha estampada na camiseta
+    P: '#22222b', // calça preta
     B: '#15151f', // tênis
   },
   pixels: [
@@ -29,9 +29,9 @@ export const spriteRicardo: SpriteDef = {
     '...SSMMSS...',
     '....SSSS....',
     '..CCCCCCCC..',
-    '.SCCCLLCCCS.',
-    '.SCCCLLCCCS.',
-    '.SCCCCCCCCS.',
+    '.SCLCLLCLCS.',
+    '.SCCLLLLCCS.',
+    '.SCLCLLCLCS.',
     '...PPPPPP...',
     '...PP..PP...',
     '...PP..PP...',

@@ -106,6 +106,20 @@
     "secreta": true
   },
   {
+    "id": "amiga-da-shiny",
+    "nome": {
+      "pt": "Melhor amigo da Shiny",
+      "en": "Shiny's best friend"
+    },
+    "descricao": {
+      "pt": "Fez festa na cachorrinha do Ricardo.",
+      "en": "Played with Ricardo's little dog."
+    },
+    "raridade": "comum",
+    "gatilho": "npc:shiny",
+    "secreta": true
+  },
+  {
     "id": "jornada-completa",
     "nome": {
       "pt": "Jornada completa",

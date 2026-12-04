@@ -46,6 +46,8 @@ const UI = {
   paralelo: { pt: 'em paralelo', en: 'ongoing' },
   andamento: { pt: 'em andamento', en: 'in progress' },
   contato: { pt: 'Bora conversar?', en: "Let's talk?" },
+  idiomas: { pt: 'Idiomas', en: 'Languages' },
+  certificacoes: { pt: 'Certificações', en: 'Certifications' },
   evolucao: { pt: 'Evolução do portfólio', en: 'Portfolio evolution' },
   voceEsta: { pt: 'você está aqui', en: 'you are here' },
 } satisfies Record<string, Texto>;
@@ -90,6 +92,7 @@ export class RapidoComponent {
       const [ano, mes] = aaaamm.split('-').map(Number);
       return `${MESES[lang][mes - 1]}/${ano}`;
     };
+    if (e.situacao) return this.t(e.situacao);
     if (!e.inicio) return this.t(e.tipo === 'estudo' ? UI.andamento : UI.paralelo);
     return `${fmt(e.inicio)} — ${e.fim ? fmt(e.fim) : this.t(UI.atual)}`;
   }

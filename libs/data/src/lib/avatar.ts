@@ -386,6 +386,16 @@ export function montarPet(tipo: TipoPet, cor: string): SpriteDef[] {
   return PET_DESENHOS[tipo].map((pixels) => ({ paleta, pixels }));
 }
 
+/** A Shiny, cachorrinha do Ricardo: caramelo com um laço rosa na orelha. */
+const SHINY_DESENHO: [string[], string[]] = [
+  ['.Ra........', 'aAAa.......', 'AEAA......a', 'NAAAAAAAAa.', '..AAAAAAAA.', '..AWWWWWAA.', '..A.A..A.A.', '..a.a..a.a.'],
+  ['.Ra........', 'aAAa......a', 'AEAA.....a.', 'NAAAAAAAAA.', '..AAAAAAAA.', '..AWWWWWAA.', '...A.A..A.A', '...a.a..a.a'],
+];
+export const SHINY: SpriteDef[] = SHINY_DESENHO.map((pixels) => ({
+  paleta: { A: '#d9a866', a: '#a8783e', E: '#151515', W: '#f3e6d0', N: '#2a1f1a', R: '#e07ab0' },
+  pixels,
+}));
+
 /** O gato da vila (NPC). */
 export const GATO_DA_VILA: SpriteDef[] = montarPet('gato', '#e8913a');
 export const NPC_GATO: SpriteDef = GATO_DA_VILA[0];

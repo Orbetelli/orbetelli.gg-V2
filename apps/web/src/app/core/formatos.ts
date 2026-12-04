@@ -19,6 +19,7 @@ export function periodo(e: EntradaDiario, idioma: Idioma): string {
     const [ano, mes] = aaaamm.split('-').map(Number);
     return `${MESES[idioma][mes - 1]}/${ano}`;
   };
+  if (e.situacao) return e.situacao[idioma];
   if (!e.inicio) {
     if (e.tipo === 'estudo') return idioma === 'pt' ? 'em andamento' : 'in progress';
     return idioma === 'pt' ? 'em paralelo' : 'ongoing';

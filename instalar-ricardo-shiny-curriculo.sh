@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# orbetelli.gg — pets que seguem o visitante + animação de caminhada.
-# Inclui também os arquivos do criador de personagem (pode rodar mesmo se já rodou o anterior).
-# Rode na raiz do projeto (pasta orbetelli-gg):  bash instalar-pets-e-passos.sh
+# orbetelli.gg — Ricardo (camiseta com aranha, calça preta), a Shiny e o conteúdo do currículo novo.
+# Inclui também pets, passos e criador de personagem (pode rodar mesmo se pulou os anteriores).
+# Rode na raiz do projeto (pasta orbetelli-gg):  bash instalar-ricardo-shiny-curriculo.sh
 set -e
 if [ ! -f nx.json ]; then echo "Rode este script na raiz do projeto (onde fica o nx.json)."; exit 1; fi
 echo "Escrevendo arquivos..."
@@ -422,6 +422,16 @@ export function montarPet(tipo: TipoPet, cor: string): SpriteDef[] {
   return PET_DESENHOS[tipo].map((pixels) => ({ paleta, pixels }));
 }
 
+/** A Shiny, cachorrinha do Ricardo: caramelo com um laço rosa na orelha. */
+const SHINY_DESENHO: [string[], string[]] = [
+  ['.Ra........', 'aAAa.......', 'AEAA......a', 'NAAAAAAAAa.', '..AAAAAAAA.', '..AWWWWWAA.', '..A.A..A.A.', '..a.a..a.a.'],
+  ['.Ra........', 'aAAa......a', 'AEAA.....a.', 'NAAAAAAAAA.', '..AAAAAAAA.', '..AWWWWWAA.', '...A.A..A.A', '...a.a..a.a'],
+];
+export const SHINY: SpriteDef[] = SHINY_DESENHO.map((pixels) => ({
+  paleta: { A: '#d9a866', a: '#a8783e', E: '#151515', W: '#f3e6d0', N: '#2a1f1a', R: '#e07ab0' },
+  pixels,
+}));
+
 /** O gato da vila (NPC). */
 export const GATO_DA_VILA: SpriteDef[] = montarPet('gato', '#e8913a');
 export const NPC_GATO: SpriteDef = GATO_DA_VILA[0];
@@ -467,6 +477,982 @@ export function quadrosDeCaminhada(def: SpriteDef): SpriteDef[] {
 }
 __ORBETELLI_FIM_DO_ARQUIVO__
 echo "  ok  libs/data/src/lib/avatar.ts"
+mkdir -p "libs/data/src/lib"
+cat > "libs/data/src/lib/sprites.ts" <<'__ORBETELLI_FIM_DO_ARQUIVO__'
+/**
+ * Sprites em pixel art: cada letra de `pixels` é uma cor da `paleta`
+ * e "." é transparente. Para mudar o boneco, edite as linhas abaixo
+ * (ou, mais pra frente, troque por um PNG feito no Piskel).
+ */
+export interface SpriteDef {
+  paleta: Record<string, string>;
+  pixels: string[];
+}
+
+export const spriteRicardo: SpriteDef = {
+  paleta: {
+    H: '#2a1f1a', // cabelo
+    S: '#e0a77a', // pele
+    E: '#151515', // olhos
+    M: '#b36b4f', // boca
+    C: '#efe4c8', // moletom (luar)
+    L: '#1b1d33', // a aranha estampada na camiseta
+    P: '#22222b', // calça preta
+    B: '#15151f', // tênis
+  },
+  pixels: [
+    '....HHHH....',
+    '...HHHHHH...',
+    '..HHHHHHHH..',
+    '..HSSSSSSH..',
+    '..SSESSESS..',
+    '..SSSSSSSS..',
+    '...SSMMSS...',
+    '....SSSS....',
+    '..CCCCCCCC..',
+    '.SCLCLLCLCS.',
+    '.SCCLLLLCCS.',
+    '.SCLCLLCLCS.',
+    '...PPPPPP...',
+    '...PP..PP...',
+    '...PP..PP...',
+    '...BB..BB...',
+  ],
+};
+
+export const spriteGuia: SpriteDef = {
+  paleta: {
+    O: '#d9d2bf',
+    S: '#c98d62',
+    E: '#151515',
+    G: '#d9d2bf',
+    R: '#5c3b7a',
+    B: '#15151f',
+  },
+  pixels: [
+    '....OOOO....',
+    '...OOOOOO...',
+    '..OOOOOOOO..',
+    '..OSSSSSSO..',
+    '..SSESSESS..',
+    '..SSSSSSSS..',
+    '...SGGGGS...',
+    '....GGGG....',
+    '..RRRRRRRR..',
+    '.SRRRRRRRRS.',
+    '.SRRRRRRRRS.',
+    '..RRRRRRRR..',
+    '..RRRRRRRR..',
+    '...RR..RR...',
+    '...BB..BB...',
+  ],
+};
+__ORBETELLI_FIM_DO_ARQUIVO__
+echo "  ok  libs/data/src/lib/sprites.ts"
+mkdir -p "libs/data/src/lib"
+cat > "libs/data/src/lib/types.ts" <<'__ORBETELLI_FIM_DO_ARQUIVO__'
+/** Texto nos dois idiomas do site. */
+export interface Texto {
+  pt: string;
+  en: string;
+}
+
+export type Idioma = keyof Texto;
+
+export type StatusMissao = 'concluida' | 'no-ar' | 'andamento' | 'nova' | 'interna';
+
+export interface Perfil {
+  nome: string;
+  nomeCompleto: string;
+  titulo: Texto;
+  classe: Texto;
+  local: string;
+  disponibilidade: Texto;
+  resumo: Texto[];
+  contatos: {
+    email: string;
+    github: string;
+    linkedin: string;
+  };
+  /** Arquivos em apps/web/public/cv/ */
+  curriculo: Texto;
+  stack: GrupoStack[];
+  idiomas: Texto[];
+  certificacoes: string[];
+  /** Outros conhecimentos (só o Guia usa, para responder perguntas). */
+  extras: string[];
+  /** Versões do portfólio, da mais antiga para a atual */
+  versoes: Versao[];
+}
+
+export interface Versao {
+  id: string;
+  nome: string;
+  url: string;
+  descricao: Texto;
+}
+
+export interface GrupoStack {
+  grupo: Texto;
+  itens: string[];
+}
+
+export interface Objetivo {
+  texto: Texto;
+  feito: boolean;
+}
+
+export interface Missao {
+  id: string;
+  nome: string;
+  tipo: 'principal' | 'secundaria';
+  status: StatusMissao;
+  resumo: Texto;
+  objetivos: Objetivo[];
+  recompensa: Texto;
+  tags: string[];
+  links: {
+    site: string | null;
+    codigo: string | null;
+  };
+}
+
+export interface EntradaDiario {
+  id: string;
+  tipo: 'trabalho' | 'projeto' | 'estudo';
+  cargo: Texto;
+  organizacao: string;
+  /** Versão curta, para espaços apertados (ex.: a ficha do menu) */
+  organizacaoCurta: string;
+  /** 'AAAA-MM' */
+  inicio: string | null;
+  /** 'AAAA-MM' ou null quando é atual */
+  fim: string | null;
+  /** Rótulo no lugar das datas (ex.: "cursando", "concluído"). */
+  situacao?: Texto;
+  local: Texto;
+  descricao: Texto;
+  tags: string[];
+}
+
+export interface Conquista {
+  id: string;
+  nome: Texto;
+  descricao: Texto;
+  raridade: 'comum' | 'rara' | 'epica' | 'lendaria';
+  /** Evento do jogo que destrava a conquista */
+  gatilho: string;
+  /** Secreta: aparece como ??? e não conta para a "Jornada completa" */
+  secreta?: boolean;
+}
+
+export interface Dialogo {
+  id: string;
+  npc: string;
+  /** {visitante} é trocado pelo nome que o visitante digitou */
+  falas: Texto[];
+}
+__ORBETELLI_FIM_DO_ARQUIVO__
+echo "  ok  libs/data/src/lib/types.ts"
+mkdir -p "libs/data/src/lib"
+cat > "libs/data/src/lib/perfil.json" <<'__ORBETELLI_FIM_DO_ARQUIVO__'
+{
+  "nome": "Ricardo",
+  "nomeCompleto": "Ricardo Orbetelli de Freitas",
+  "titulo": {
+    "pt": "Desenvolvedor Full Stack Júnior",
+    "en": "Junior Full Stack Developer"
+  },
+  "classe": {
+    "pt": "Full Stack · Nível 3 (anos de TI)",
+    "en": "Full Stack · Level 3 (years in IT)"
+  },
+  "local": "São Bernardo do Campo, SP",
+  "disponibilidade": {
+    "pt": "Aberto a novas oportunidades · remoto ou híbrido (SP/ABC)",
+    "en": "Open to new opportunities · remote or hybrid (São Paulo)"
+  },
+  "resumo": [
+    {
+      "pt": "Desenvolvedor Full Stack Júnior com experiência em Angular, NestJS, Node.js, TypeScript e Supabase/PostgreSQL, incluindo autenticação JWT, RBAC, APIs REST e integração com IA (Groq API).",
+      "en": "Junior Full Stack Developer with experience in Angular, NestJS, Node.js, TypeScript and Supabase/PostgreSQL, including JWT authentication, RBAC, REST APIs and AI integration (Groq API)."
+    },
+    {
+      "pt": "Há mais de 3 anos trabalho com implantação e suporte de sistemas de saúde (DICOM, PACS, RIS, Worklist), bancos Oracle e SQL Server e servidores Linux — e foi ali que comecei a programar as ferramentas que faltavam para o time.",
+      "en": "For over 3 years I've worked on implementing and supporting healthcare systems (DICOM, PACS, RIS, Worklist), Oracle and SQL Server databases and Linux servers — which is where I started coding the tools the team was missing."
+    },
+    {
+      "pt": "Sou cofundador do CondoTrack, plataforma de gestão condominial em produção, e curso Análise e Desenvolvimento de Sistemas na Cruzeiro do Sul.",
+      "en": "I'm co-founder of CondoTrack, a condominium management platform in production, and I'm studying Systems Analysis & Development at Cruzeiro do Sul."
+    }
+  ],
+  "contatos": {
+    "email": "ricardoorbetelli@gmail.com",
+    "github": "https://github.com/Orbetelli",
+    "linkedin": "https://www.linkedin.com/in/ricardo-orbetelli"
+  },
+  "curriculo": {
+    "pt": "/cv/ricardo-orbetelli-curriculo-pt.pdf",
+    "en": "/cv/ricardo-orbetelli-resume-en.pdf"
+  },
+  "stack": [
+    {
+      "grupo": {
+        "pt": "Front-end",
+        "en": "Front-end"
+      },
+      "itens": [
+        "Angular (19/21)",
+        "TypeScript",
+        "Angular Signals",
+        "JavaScript (ES6+)",
+        "HTML5 / CSS3",
+        "React (pessoal)"
+      ]
+    },
+    {
+      "grupo": {
+        "pt": "Back-end",
+        "en": "Back-end"
+      },
+      "itens": [
+        "NestJS",
+        "Node.js",
+        "API REST",
+        "JWT / RBAC",
+        "Swagger",
+        "C# / .NET",
+        "FastAPI (pessoal)"
+      ]
+    },
+    {
+      "grupo": {
+        "pt": "Banco de dados",
+        "en": "Databases"
+      },
+      "itens": [
+        "PostgreSQL",
+        "Supabase (RLS, Edge Functions)",
+        "SQL Server",
+        "Oracle",
+        "Firebird"
+      ]
+    },
+    {
+      "grupo": {
+        "pt": "IA e integrações",
+        "en": "AI & integrations"
+      },
+      "itens": [
+        "Groq API (LLM, SSE)",
+        "Function calling",
+        "Gemini API",
+        "AWS Cognito (OAuth2/OIDC)",
+        "APIs de terceiros"
+      ]
+    },
+    {
+      "grupo": {
+        "pt": "Infra e ferramentas",
+        "en": "Infra & tools"
+      },
+      "itens": [
+        "Linux (Debian, Ubuntu, AlmaLinux)",
+        "Git / GitHub",
+        "Nx monorepo",
+        "Vercel / Render",
+        "GitHub Pages",
+        "Wireshark",
+        "Bitrix24"
+      ]
+    },
+    {
+      "grupo": {
+        "pt": "Saúde / imagem médica",
+        "en": "Healthcare / medical imaging"
+      },
+      "itens": [
+        "DICOM",
+        "PACS",
+        "RIS",
+        "Worklist",
+        "Roteamento DICOM"
+      ]
+    }
+  ],
+  "versoes": [
+    {
+      "id": "v1",
+      "nome": "v1 · orbetelli.dev",
+      "url": "https://orbetelli.dev",
+      "descricao": {
+        "pt": "HTML, CSS e JS puro · tema fases da lua",
+        "en": "Plain HTML, CSS and JS · moon phases theme"
+      }
+    },
+    {
+      "id": "v2",
+      "nome": "v2 · orbetelli.gg",
+      "url": "https://orbetelli.gg",
+      "descricao": {
+        "pt": "Angular + NestJS · JRPG com mundo vivo e NPC com IA",
+        "en": "Angular + NestJS · JRPG with a living world and an AI NPC"
+      }
+    }
+  ],
+  "idiomas": [
+    {
+      "pt": "Português: nativo",
+      "en": "Portuguese: native"
+    },
+    {
+      "pt": "Inglês: intermediário",
+      "en": "English: intermediate"
+    },
+    {
+      "pt": "Espanhol: básico",
+      "en": "Spanish: basic"
+    }
+  ],
+  "certificacoes": [
+    "Python",
+    "Linux"
+  ],
+  "extras": [
+    "Node.js com Express (CRUD de API REST, faculdade)",
+    "Java (fundamentos, faculdade)",
+    "Python (faculdade)",
+    "Scrum e metodologias ágeis (faculdade)",
+    "UML (faculdade)",
+    "Desenvolvimento mobile: Android e Flutter (faculdade)",
+    "Engenharia de prompt",
+    "React Native (esqueleto de app do CondoTrack com QR code)",
+    "Análise de tráfego HTTP",
+    "Gestão de servidor Minecraft e modding"
+  ]
+}
+__ORBETELLI_FIM_DO_ARQUIVO__
+echo "  ok  libs/data/src/lib/perfil.json"
+mkdir -p "libs/data/src/lib"
+cat > "libs/data/src/lib/diario.json" <<'__ORBETELLI_FIM_DO_ARQUIVO__'
+[
+  {
+    "id": "onelaudos",
+    "tipo": "trabalho",
+    "cargo": {
+      "pt": "Analista de Implantação de Sistemas",
+      "en": "Systems Implementation Analyst"
+    },
+    "organizacao": "One Laudos Diagnósticos Médicos",
+    "inicio": "2026-11",
+    "fim": null,
+    "local": {
+      "pt": "São Paulo",
+      "en": "São Paulo, Brazil"
+    },
+    "descricao": {
+      "pt": "Implantação do sistema de laudos em unidades clientes (Router DICOM, SQL Server e Worklist). Criei o Onelaudos Tools e um helpdesk interno estilo Chatwoot com Supabase, além de documentar procedimentos e definir os níveis de suporte N1/N2.",
+      "en": "Rolling out the reporting system to client sites (DICOM Router, SQL Server and Worklist). Built Onelaudos Tools and a Chatwoot-style internal helpdesk on Supabase, and documented procedures and N1/N2 support levels."
+    },
+    "tags": [
+      "Implantação",
+      "DICOM",
+      "Supabase",
+      "JavaScript"
+    ],
+    "organizacaoCurta": "One Laudos"
+  },
+  {
+    "id": "condotrack",
+    "tipo": "projeto",
+    "cargo": {
+      "pt": "Cofundador e Dev Full Stack",
+      "en": "Co-founder & Full Stack Developer"
+    },
+    "organizacao": "CondoTrack",
+    "inicio": null,
+    "fim": null,
+    "local": {
+      "pt": "Remoto",
+      "en": "Remote"
+    },
+    "descricao": {
+      "pt": "Da v1 em JavaScript + Supabase à migração para um monorepo Nx com Angular 21 e NestJS 11: JWT, guards por perfil, RLS, Edge Functions, hash de CPF (LGPD), log de auditoria e correção de XSS.",
+      "en": "From a JavaScript + Supabase v1 to an Nx monorepo with Angular 21 and NestJS 11: JWT, role guards, RLS, Edge Functions, CPF hashing (LGPD), audit log and XSS fixes."
+    },
+    "tags": [
+      "Angular",
+      "NestJS",
+      "Supabase"
+    ],
+    "organizacaoCurta": "CondoTrack"
+  },
+  {
+    "id": "mobilemed",
+    "tipo": "trabalho",
+    "cargo": {
+      "pt": "Analista de Suporte e Implantação",
+      "en": "Support & Implementation Analyst"
+    },
+    "organizacao": "Mobilemed (telerradiologia)",
+    "inicio": "2023-10",
+    "fim": "2026-08",
+    "local": {
+      "pt": "São Paulo",
+      "en": "São Paulo, Brazil"
+    },
+    "descricao": {
+      "pt": "Suporte N1/N2 de sistemas de saúde (comunicação DICOM entre PACS e RIS), roteamento DICOM em Linux e Windows, análise de SQL Server, Oracle e Firebird e diagnóstico de rede com Wireshark. Criei o Mobilemed Tools, um painel em C#/.NET para monitorar arquivos DICOM e uma plataforma BPM interna com Angular 19, NestJS 11 e AWS Cognito.",
+      "en": "N1/N2 support for healthcare systems (DICOM between PACS and RIS), DICOM routing on Linux and Windows, SQL Server, Oracle and Firebird analysis and network diagnosis with Wireshark. Built Mobilemed Tools, a C#/.NET panel to monitor DICOM files and an internal BPM platform with Angular 19, NestJS 11 and AWS Cognito."
+    },
+    "tags": [
+      "DICOM",
+      "Linux",
+      "SQL Server",
+      "C# / .NET",
+      "Angular",
+      "NestJS"
+    ],
+    "organizacaoCurta": "Mobilemed"
+  },
+  {
+    "id": "flash-courier",
+    "tipo": "trabalho",
+    "cargo": {
+      "pt": "Jovem Aprendiz",
+      "en": "Young Apprentice"
+    },
+    "organizacao": "Flash Courier",
+    "organizacaoCurta": "Flash Courier",
+    "inicio": "2022-10",
+    "fim": "2023-09",
+    "local": {
+      "pt": "São Paulo",
+      "en": "São Paulo, Brazil"
+    },
+    "descricao": {
+      "pt": "",
+      "en": ""
+    },
+    "tags": []
+  },
+  {
+    "id": "ads",
+    "tipo": "estudo",
+    "cargo": {
+      "pt": "Análise e Desenvolvimento de Sistemas",
+      "en": "Systems Analysis & Development"
+    },
+    "organizacao": "Universidade Cruzeiro do Sul",
+    "inicio": null,
+    "fim": null,
+    "local": {
+      "pt": "EAD",
+      "en": "Online"
+    },
+    "descricao": {
+      "pt": "",
+      "en": ""
+    },
+    "tags": [],
+    "organizacaoCurta": "Cruzeiro do Sul",
+    "situacao": {
+      "pt": "cursando",
+      "en": "in progress"
+    }
+  },
+  {
+    "id": "fiap",
+    "tipo": "estudo",
+    "cargo": {
+      "pt": "Curso Livre de Engenharia de Software (120h)",
+      "en": "Software Engineering short course (120h)"
+    },
+    "organizacao": "FIAP",
+    "organizacaoCurta": "FIAP",
+    "inicio": null,
+    "fim": null,
+    "situacao": {
+      "pt": "concluído",
+      "en": "completed"
+    },
+    "local": {
+      "pt": "EAD",
+      "en": "Online"
+    },
+    "descricao": {
+      "pt": "",
+      "en": ""
+    },
+    "tags": []
+  }
+]
+__ORBETELLI_FIM_DO_ARQUIVO__
+echo "  ok  libs/data/src/lib/diario.json"
+mkdir -p "libs/data/src/lib"
+cat > "libs/data/src/lib/missoes.json" <<'__ORBETELLI_FIM_DO_ARQUIVO__'
+[
+  {
+    "id": "condotrack",
+    "nome": "CondoTrack",
+    "tipo": "principal",
+    "status": "no-ar",
+    "resumo": {
+      "pt": "Plataforma de gestão de condomínios em produção, da qual sou cofundador. Quatro perfis — porteiro, morador, síndico e admin — com regras de acesso por papel.",
+      "en": "Condominium management platform in production, which I co-founded. Four roles — doorman, resident, manager and admin — with role-based access."
+    },
+    "objetivos": [
+      {
+        "texto": {
+          "pt": "Lançar o v1 em JS puro com Supabase, RLS e Edge Functions",
+          "en": "Ship v1 in vanilla JS with Supabase, RLS and Edge Functions"
+        },
+        "feito": true
+      },
+      {
+        "texto": {
+          "pt": "Migrar para um monorepo Nx com Angular 21 e NestJS 11",
+          "en": "Migrate to an Nx monorepo with Angular 21 and NestJS 11"
+        },
+        "feito": true
+      },
+      {
+        "texto": {
+          "pt": "Segurança e LGPD: RLS, hash de CPF, auditoria e correção de XSS",
+          "en": "Security and LGPD: RLS, CPF hashing, audit log and XSS fixes"
+        },
+        "feito": true
+      }
+    ],
+    "recompensa": {
+      "pt": "Experiência de produto real em produção",
+      "en": "Real product experience in production"
+    },
+    "tags": [
+      "Angular",
+      "NestJS",
+      "Nx",
+      "Supabase",
+      "RLS",
+      "LGPD"
+    ],
+    "links": {
+      "site": null,
+      "codigo": "https://github.com/Orbetelli/condotrack-v2"
+    }
+  },
+  {
+    "id": "moondesk",
+    "nome": "MoonDesk",
+    "tipo": "principal",
+    "status": "andamento",
+    "resumo": {
+      "pt": "Helpdesk SaaS para pequenas e médias empresas, nascido da experiência com o atendimento da One Laudos. Multiempresa, com painel da plataforma, gestor e atendentes, e planos com nomes das fases da lua.",
+      "en": "Helpdesk SaaS for small and mid-sized businesses, born from building One Laudos' support system. Multi-tenant, with platform, manager and agent panels, and pricing plans named after moon phases."
+    },
+    "objetivos": [
+      {
+        "texto": {
+          "pt": "Painel em Nx com Angular e NestJS",
+          "en": "Nx panel with Angular and NestJS"
+        },
+        "feito": true
+      },
+      {
+        "texto": {
+          "pt": "Atalhos criados pelo cliente e SLA por cor até o alarme",
+          "en": "Customer-made shortcuts and color-coded SLA alarms"
+        },
+        "feito": false
+      },
+      {
+        "texto": {
+          "pt": "Primeira cliente-piloto usando",
+          "en": "First pilot customer onboard"
+        },
+        "feito": false
+      }
+    ],
+    "recompensa": {
+      "pt": "Primeiro produto próprio à venda",
+      "en": "My first product for sale"
+    },
+    "tags": [
+      "Nx",
+      "Angular",
+      "NestJS",
+      "Neon",
+      "Vercel"
+    ],
+    "links": {
+      "site": null,
+      "codigo": "https://github.com/Orbetelli/moondesk"
+    }
+  },
+  {
+    "id": "ddhub",
+    "nome": "DDhub",
+    "tipo": "principal",
+    "status": "no-ar",
+    "resumo": {
+      "pt": "Portal brasileiro de Deadlock no estilo HLTV/VLR: heróis, builds e guias em português para quem está chegando ao jogo, e o lado competitivo do cenário.",
+      "en": "Brazilian Deadlock hub in the style of HLTV/VLR: heroes, builds and guides in Portuguese for new players, plus the competitive scene."
+    },
+    "objetivos": [
+      {
+        "texto": {
+          "pt": "Heróis e guia de como jogar, com dados da Deadlock API",
+          "en": "Heroes and how-to-play guide, with Deadlock API data"
+        },
+        "feito": true
+      },
+      {
+        "texto": {
+          "pt": "“Ao vivo agora” com criadores BR via Twitch",
+          "en": "“Live now” for Brazilian creators via Twitch"
+        },
+        "feito": true
+      },
+      {
+        "texto": {
+          "pt": "Login com Steam e Discord",
+          "en": "Steam and Discord login"
+        },
+        "feito": false
+      }
+    ],
+    "recompensa": {
+      "pt": "Uma casa para a comunidade BR de Deadlock",
+      "en": "A home for the Brazilian Deadlock community"
+    },
+    "tags": [
+      "Angular",
+      "NestJS",
+      "Supabase",
+      "Twitch API",
+      "Render"
+    ],
+    "links": {
+      "site": "https://ddhub-br.vercel.app",
+      "codigo": "https://github.com/Orbetelli/ddhub"
+    }
+  },
+  {
+    "id": "onelaudos-tools",
+    "nome": "Onelaudos Tools",
+    "tipo": "secundaria",
+    "status": "interna",
+    "resumo": {
+      "pt": "Central do time de Implantação da One Laudos: geradores de senha e assinatura (com removedor de fundo), tutoriais do portal, padronização, painel de contratos e um sistema de atendimento estilo Chatwoot.",
+      "en": "Hub for One Laudos' implementation team: password and signature generators (with background removal), portal tutorials, standards, a contracts panel and a Chatwoot-style support system."
+    },
+    "objetivos": [
+      {
+        "texto": {
+          "pt": "Geradores, tutoriais e padronização",
+          "en": "Generators, tutorials and standards"
+        },
+        "feito": true
+      },
+      {
+        "texto": {
+          "pt": "Atendimento com fila, chat, notas internas e login por setor",
+          "en": "Support with queue, chat, internal notes and per-team login"
+        },
+        "feito": true
+      },
+      {
+        "texto": {
+          "pt": "Painel de contratos para o comercial",
+          "en": "Contracts panel for sales"
+        },
+        "feito": false
+      }
+    ],
+    "recompensa": {
+      "pt": "Time de implantação mais rápido",
+      "en": "A faster implementation team"
+    },
+    "tags": [
+      "HTML/CSS/JS",
+      "Supabase",
+      "GitHub Pages"
+    ],
+    "links": {
+      "site": null,
+      "codigo": null
+    }
+  },
+  {
+    "id": "vaga-match",
+    "nome": "VagaMatch",
+    "tipo": "secundaria",
+    "status": "nova",
+    "resumo": {
+      "pt": "Cola o link de uma vaga e o app lê o anúncio, explica tarefas e requisitos, calcula o ATS score e adapta o currículo para chegar perto de 100%.",
+      "en": "Paste a job link and the app reads the posting, explains tasks and requirements, scores ATS fit and tailors the résumé toward 100%."
+    },
+    "objetivos": [
+      {
+        "texto": {
+          "pt": "Ler a vaga com Jina Reader",
+          "en": "Read the posting with Jina Reader"
+        },
+        "feito": true
+      },
+      {
+        "texto": {
+          "pt": "Calcular o ATS score com Groq",
+          "en": "Score ATS fit with Groq"
+        },
+        "feito": true
+      },
+      {
+        "texto": {
+          "pt": "Currículo adaptado perto de 100%",
+          "en": "Tailored résumé close to 100%"
+        },
+        "feito": false
+      }
+    ],
+    "recompensa": {
+      "pt": "Mais chances em processos seletivos",
+      "en": "Better odds in hiring processes"
+    },
+    "tags": [
+      "Node.js",
+      "Groq API",
+      "Jina Reader"
+    ],
+    "links": {
+      "site": null,
+      "codigo": "https://github.com/Orbetelli/vaga-match"
+    }
+  },
+  {
+    "id": "englishai",
+    "nome": "EnglishAI",
+    "tipo": "secundaria",
+    "status": "andamento",
+    "resumo": {
+      "pt": "Plataforma de estudo de inglês com tutor de IA: correção de escrita, exercícios gerados automaticamente e conversação por voz (Whisper/TTS), com autenticação JWT própria no FastAPI.",
+      "en": "English-learning platform with an AI tutor: writing correction, auto-generated exercises and voice conversation (Whisper/TTS), with custom JWT auth in FastAPI."
+    },
+    "objetivos": [
+      {
+        "texto": {
+          "pt": "Front em React, TypeScript e Tailwind",
+          "en": "Front-end in React, TypeScript and Tailwind"
+        },
+        "feito": true
+      },
+      {
+        "texto": {
+          "pt": "API em FastAPI com exercícios gerados pela IA",
+          "en": "FastAPI back-end with AI-generated exercises"
+        },
+        "feito": true
+      },
+      {
+        "texto": {
+          "pt": "Conversa por voz",
+          "en": "Voice conversation"
+        },
+        "feito": false
+      }
+    ],
+    "recompensa": {
+      "pt": "Uma stack nova e inglês afiado",
+      "en": "A new stack and sharper English"
+    },
+    "tags": [
+      "React",
+      "TypeScript",
+      "FastAPI",
+      "PostgreSQL",
+      "Groq"
+    ],
+    "links": {
+      "site": null,
+      "codigo": null
+    }
+  },
+  {
+    "id": "bicharia",
+    "nome": "BicharIA",
+    "tipo": "secundaria",
+    "status": "concluida",
+    "resumo": {
+      "pt": "IA do mundo animal: tira dúvidas sobre cães, gatos, aves, répteis e mais, com respostas em streaming (SSE), rate limiting, fotos do Unsplash e modo emergência para pets.",
+      "en": "An AI for the animal world: answers questions about dogs, cats, birds, reptiles and more, with streamed answers (SSE), rate limiting, Unsplash photos and a pet emergency mode."
+    },
+    "objetivos": [
+      {
+        "texto": {
+          "pt": "Chat com Groq em streaming (SSE)",
+          "en": "Streaming Groq chat (SSE)"
+        },
+        "feito": true
+      },
+      {
+        "texto": {
+          "pt": "Fotos dinâmicas via Unsplash",
+          "en": "Dynamic photos via Unsplash"
+        },
+        "feito": true
+      },
+      {
+        "texto": {
+          "pt": "Modo emergência para pets",
+          "en": "Pet emergency mode"
+        },
+        "feito": true
+      }
+    ],
+    "recompensa": {
+      "pt": "Integração com IA na prática",
+      "en": "Hands-on AI integration"
+    },
+    "tags": [
+      "Groq API",
+      "SSE",
+      "Serverless",
+      "Unsplash API"
+    ],
+    "links": {
+      "site": null,
+      "codigo": null
+    }
+  },
+  {
+    "id": "mobilemed-tools",
+    "nome": "Mobilemed Tools",
+    "tipo": "secundaria",
+    "status": "interna",
+    "resumo": {
+      "pt": "Kit de suporte da Mobilemed em 13 módulos JavaScript: inspetor de arquivos DICOM, gerador de assinaturas com Canvas, validador XML e diagnóstico assistido por IA via Groq.",
+      "en": "Mobilemed's support toolkit in 13 JavaScript modules: DICOM file inspector, Canvas signature generator, XML validator and AI-assisted diagnostics via Groq."
+    },
+    "objetivos": [
+      {
+        "texto": {
+          "pt": "Inspetor e gerador de DICOM",
+          "en": "DICOM inspector and generator"
+        },
+        "feito": true
+      },
+      {
+        "texto": {
+          "pt": "Validador de XML e diagnóstico com IA",
+          "en": "XML validator and AI diagnostics"
+        },
+        "feito": true
+      },
+      {
+        "texto": {
+          "pt": "Redesign com tema claro e escuro",
+          "en": "Redesign with light and dark themes"
+        },
+        "feito": true
+      }
+    ],
+    "recompensa": {
+      "pt": "Domínio de DICOM/PACS",
+      "en": "DICOM/PACS mastery"
+    },
+    "tags": [
+      "JavaScript",
+      "DICOM",
+      "Groq API",
+      "Vercel"
+    ],
+    "links": {
+      "site": null,
+      "codigo": null
+    }
+  },
+  {
+    "id": "cobbleverse",
+    "nome": "CobbleVerse",
+    "tipo": "secundaria",
+    "status": "concluida",
+    "resumo": {
+      "pt": "Dashboard para a comunidade de um servidor Minecraft/Cobblemon, com sistema de insígnias, trocas e chat com IA usando function calling.",
+      "en": "Dashboard for a Minecraft/Cobblemon server community, with badges, trades and an AI chat using function calling."
+    },
+    "objetivos": [
+      {
+        "texto": {
+          "pt": "Sistema de insígnias e trocas",
+          "en": "Badges and trades"
+        },
+        "feito": true
+      },
+      {
+        "texto": {
+          "pt": "Chat com IA usando function calling",
+          "en": "AI chat with function calling"
+        },
+        "feito": true
+      }
+    ],
+    "recompensa": {
+      "pt": "IA com ferramentas na prática",
+      "en": "Hands-on AI with tools"
+    },
+    "tags": [
+      "Angular",
+      "Supabase",
+      "Groq API"
+    ],
+    "links": {
+      "site": null,
+      "codigo": null
+    }
+  },
+  {
+    "id": "runelands",
+    "nome": "Runelands",
+    "tipo": "secundaria",
+    "status": "andamento",
+    "resumo": {
+      "pt": "RPG de turnos autoral no navegador, com motor de batalha completo e componentes reativos com Signals.",
+      "en": "An original turn-based browser RPG with a full battle engine and reactive Signals components."
+    },
+    "objetivos": [
+      {
+        "texto": {
+          "pt": "Motor de batalha por turnos",
+          "en": "Turn-based battle engine"
+        },
+        "feito": true
+      },
+      {
+        "texto": {
+          "pt": "Componentes reativos com Signals",
+          "en": "Reactive Signals components"
+        },
+        "feito": true
+      }
+    ],
+    "recompensa": {
+      "pt": "Game dev com Angular",
+      "en": "Game dev with Angular"
+    },
+    "tags": [
+      "Angular",
+      "NestJS",
+      "Supabase",
+      "Signals"
+    ],
+    "links": {
+      "site": null,
+      "codigo": null
+    }
+  }
+]
+__ORBETELLI_FIM_DO_ARQUIVO__
+echo "  ok  libs/data/src/lib/missoes.json"
 mkdir -p "libs/data/src/lib"
 cat > "libs/data/src/lib/dialogos.json" <<'__ORBETELLI_FIM_DO_ARQUIVO__'
 [
@@ -617,6 +1603,20 @@ cat > "libs/data/src/lib/dialogos.json" <<'__ORBETELLI_FIM_DO_ARQUIVO__'
         "en": "(The cat accepted the pet. It seems to approve of your look.)"
       }
     ]
+  },
+  {
+    "id": "shiny",
+    "npc": "Shiny",
+    "falas": [
+      {
+        "pt": "Au au!",
+        "en": "Woof woof!"
+      },
+      {
+        "pt": "(A Shiny abana o rabo e cheira seu sapato. Ela é a cachorrinha do Ricardo e nunca sai do lado dele.)",
+        "en": "(Shiny wags her tail and sniffs your shoe. She's Ricardo's little dog and never leaves his side.)"
+      }
+    ]
   }
 ]
 __ORBETELLI_FIM_DO_ARQUIVO__
@@ -728,6 +1728,20 @@ cat > "libs/data/src/lib/conquistas.json" <<'__ORBETELLI_FIM_DO_ARQUIVO__'
     },
     "raridade": "comum",
     "gatilho": "npc:gato",
+    "secreta": true
+  },
+  {
+    "id": "amiga-da-shiny",
+    "nome": {
+      "pt": "Melhor amigo da Shiny",
+      "en": "Shiny's best friend"
+    },
+    "descricao": {
+      "pt": "Fez festa na cachorrinha do Ricardo.",
+      "en": "Played with Ricardo's little dog."
+    },
+    "raridade": "comum",
+    "gatilho": "npc:shiny",
     "secreta": true
   },
   {
@@ -874,6 +1888,39 @@ export class GameStore {
 }
 __ORBETELLI_FIM_DO_ARQUIVO__
 echo "  ok  apps/web/src/app/core/game-store.ts"
+mkdir -p "apps/web/src/app/core"
+cat > "apps/web/src/app/core/formatos.ts" <<'__ORBETELLI_FIM_DO_ARQUIVO__'
+import type { EntradaDiario, Idioma, StatusMissao, Texto } from '@orbetelli-gg/data';
+
+export const STATUS_MISSAO: Record<StatusMissao, Texto> = {
+  concluida: { pt: 'Concluída', en: 'Done' },
+  'no-ar': { pt: 'No ar', en: 'Live' },
+  andamento: { pt: 'Em andamento', en: 'In progress' },
+  nova: { pt: 'Nova', en: 'New' },
+  interna: { pt: 'Uso interno', en: 'Internal' },
+};
+
+const MESES: Record<Idioma, string[]> = {
+  pt: ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'],
+  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+};
+
+/** "out/2023 — ago/2026", "nov/2026 — atual", "em paralelo"… */
+export function periodo(e: EntradaDiario, idioma: Idioma): string {
+  const fmt = (aaaamm: string) => {
+    const [ano, mes] = aaaamm.split('-').map(Number);
+    return `${MESES[idioma][mes - 1]}/${ano}`;
+  };
+  if (e.situacao) return e.situacao[idioma];
+  if (!e.inicio) {
+    if (e.tipo === 'estudo') return idioma === 'pt' ? 'em andamento' : 'in progress';
+    return idioma === 'pt' ? 'em paralelo' : 'ongoing';
+  }
+  const fim = e.fim ? fmt(e.fim) : idioma === 'pt' ? 'atual' : 'present';
+  return `${fmt(e.inicio)} — ${fim}`;
+}
+__ORBETELLI_FIM_DO_ARQUIVO__
+echo "  ok  apps/web/src/app/core/formatos.ts"
 mkdir -p "apps/web/src/app/jogo"
 cat > "apps/web/src/app/jogo/mapa-dados.ts" <<'__ORBETELLI_FIM_DO_ARQUIVO__'
 import {
@@ -881,6 +1928,7 @@ import {
   NPC_DOUTORA,
   NPC_FERREIRA,
   GATO_DA_VILA,
+  SHINY,
   NPC_TAVERNEIRA,
   spriteGuia,
   spriteRicardo,
@@ -927,7 +1975,7 @@ export function porta(l: Lugar): { x: number; y: number } {
   return { x: l.x + Math.floor(l.w / 2), y: l.y + l.h - 1 };
 }
 
-export type NpcId = 'guia' | 'ricardo' | 'ferreira' | 'bibliotecaria' | 'doutora' | 'taverneira' | 'gato';
+export type NpcId = 'guia' | 'ricardo' | 'shiny' | 'ferreira' | 'bibliotecaria' | 'doutora' | 'taverneira' | 'gato';
 
 export interface Npc {
   id: NpcId;
@@ -943,11 +1991,14 @@ export interface Npc {
   quadros?: SpriteDef[];
   /** O desenho original olha para a esquerda (animais). */
   olhaEsquerda?: boolean;
+  /** Em vez de passear sozinho, acompanha outro morador (ex.: a Shiny segue o Ricardo). */
+  segue?: NpcId;
 }
 
 export const NPCS: Npc[] = [
   { id: 'guia', nome: { pt: 'Guia da Vila', en: 'Village Guide' }, x: 15, y: 10, raio: 0, dialogo: 'guia-mapa', sprite: spriteGuia },
   { id: 'ricardo', nome: { pt: 'Ricardo', en: 'Ricardo' }, x: 4, y: 11, raio: 2, dialogo: 'ricardo', sprite: spriteRicardo },
+  { id: 'shiny', nome: { pt: 'Shiny', en: 'Shiny' }, x: 3, y: 11, raio: 0, dialogo: 'shiny', sprite: SHINY[0], quadros: SHINY, olhaEsquerda: true, segue: 'ricardo' },
   { id: 'ferreira', nome: { pt: 'Ferreira', en: 'Blacksmith' }, x: 20, y: 10, raio: 2, dialogo: 'ferreira', sprite: NPC_FERREIRA },
   { id: 'bibliotecaria', nome: { pt: 'Bibliotecária', en: 'Librarian' }, x: 35, y: 10, raio: 2, dialogo: 'bibliotecaria', sprite: NPC_BIBLIOTECARIA },
   { id: 'doutora', nome: { pt: 'Doutora', en: 'Doctor' }, x: 7, y: 18, raio: 2, dialogo: 'doutora', sprite: NPC_DOUTORA },
@@ -1376,7 +2427,7 @@ export class Motor {
     const sobrepoe = (ax: number, ay: number, aw: number, ah: number) =>
       x < ax + aw && x + w > ax && y < ay + ah && y + h > ay;
     for (const m of this.moradores) {
-      if (m === quem) continue;
+      if (m === quem || m.npc.segue) continue; // quem acompanha alguém não bloqueia ninguém
       if (sobrepoe(m.fx - PE_NPC.w / 2, m.fy - PE_NPC.h, PE_NPC.w, PE_NPC.h)) return false;
     }
     if (quem && sobrepoe(this.x + PE.x, this.y + PE.y, PE.w, PE.h)) return false;
@@ -1428,11 +2479,37 @@ export class Motor {
     if (Math.abs(dx) > 0.5) p.esquerda = dx < 0;
   }
 
+  /** Fica um pouco atrás do morador que acompanha (sem colisão, como o pet do jogador). */
+  private acompanhar(m: Morador, dt: number): void {
+    const dono = this.moradores.find((x) => x.npc.id === m.npc.segue);
+    if (!dono) return;
+    const alvoX = dono.fx + (dono.esquerda ? 12 : -12);
+    const alvoY = dono.fy + 1;
+    const dx = alvoX - m.fx;
+    const dy = alvoY - m.fy;
+    const dist = Math.hypot(dx, dy);
+    if (dist < 3) {
+      m.andando = false;
+      m.esquerda = dono.esquerda;
+      return;
+    }
+    const passo = Math.min(dist, Math.max(VELOCIDADE_NPC * 1.3, dist * 3) * dt);
+    m.fx += (dx / dist) * passo;
+    m.fy += (dy / dist) * passo;
+    m.andando = true;
+    m.passo += dt;
+    if (Math.abs(dx) > 0.5) m.esquerda = dx < 0;
+  }
+
   /** Moradores passeiam perto de casa; param e olham para o jogador quando ele chega perto. */
   private atualizarMoradores(dt: number): void {
     const jx = this.x + PE.x + PE.w / 2;
     for (const m of this.moradores) {
       const conversando = this.alvo?.tipo === 'npc' && this.alvo.npc.id === m.npc.id;
+      if (m.npc.segue && !conversando) {
+        this.acompanhar(m, dt);
+        continue;
+      }
       if (conversando || m.npc.raio === 0 || this.reduzido) {
         m.andando = false;
         m.destino = null;
@@ -2540,6 +3617,400 @@ export const appRoutes: Route[] = [
 ];
 __ORBETELLI_FIM_DO_ARQUIVO__
 echo "  ok  apps/web/src/app/app.routes.ts"
+mkdir -p "apps/web/src/app/pages/rapido"
+cat > "apps/web/src/app/pages/rapido/rapido.component.ts" <<'__ORBETELLI_FIM_DO_ARQUIVO__'
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import {
+  diario,
+  missoes,
+  perfil,
+  type EntradaDiario,
+  type Missao,
+  type StatusMissao,
+  type Texto,
+} from '@orbetelli-gg/data';
+import { GameStore } from '../../core/game-store';
+import { IdiomaService } from '../../core/idioma.service';
+
+type Filtro = 'todas' | 'principal' | 'secundaria';
+
+const STATUS: Record<StatusMissao, Texto> = {
+  concluida: { pt: 'concluída', en: 'done' },
+  'no-ar': { pt: 'no ar', en: 'live' },
+  andamento: { pt: 'em andamento', en: 'in progress' },
+  nova: { pt: 'nova', en: 'new' },
+  interna: { pt: 'uso interno', en: 'internal' },
+};
+
+const MESES: Record<'pt' | 'en', string[]> = {
+  pt: ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'],
+  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+};
+
+/** Textos fixos da página nos dois idiomas. */
+const UI = {
+  jogar: { pt: 'Jogar a versão completa', en: 'Play the full version' },
+  curriculo: { pt: 'Baixar currículo', en: 'Download résumé' },
+  copiar: { pt: 'Copiar e-mail', en: 'Copy email' },
+  copiado: { pt: 'Copiado!', en: 'Copied!' },
+  sobre: { pt: 'Sobre', en: 'About' },
+  stack: { pt: 'Stack', en: 'Stack' },
+  missoes: { pt: 'Projetos', en: 'Projects' },
+  diario: { pt: 'Experiência e formação', en: 'Experience & education' },
+  todas: { pt: 'Todos', en: 'All' },
+  principal: { pt: 'Principais', en: 'Main' },
+  secundaria: { pt: 'Outros', en: 'Others' },
+  site: { pt: 'Ver site →', en: 'Live site →' },
+  codigo: { pt: 'Código →', en: 'Code →' },
+  atual: { pt: 'atual', en: 'present' },
+  paralelo: { pt: 'em paralelo', en: 'ongoing' },
+  andamento: { pt: 'em andamento', en: 'in progress' },
+  contato: { pt: 'Bora conversar?', en: "Let's talk?" },
+  idiomas: { pt: 'Idiomas', en: 'Languages' },
+  certificacoes: { pt: 'Certificações', en: 'Certifications' },
+  evolucao: { pt: 'Evolução do portfólio', en: 'Portfolio evolution' },
+  voceEsta: { pt: 'você está aqui', en: 'you are here' },
+} satisfies Record<string, Texto>;
+
+@Component({
+  selector: 'app-rapido',
+  standalone: true,
+  imports: [RouterLink],
+  templateUrl: './rapido.component.html',
+  styleUrl: './rapido.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class RapidoComponent {
+  protected readonly idioma = inject(IdiomaService);
+  private readonly store = inject(GameStore);
+  protected readonly perfil = perfil;
+  protected readonly diario = diario;
+  protected readonly ui = UI;
+
+  protected readonly filtro = signal<Filtro>('todas');
+  protected readonly copiado = signal(false);
+
+  protected readonly missoesVisiveis = computed(() => {
+    const f = this.filtro();
+    return f === 'todas' ? missoes : missoes.filter((m) => m.tipo === f);
+  });
+
+  protected readonly filtros: Filtro[] = ['todas', 'principal', 'secundaria'];
+
+  /** Atalho para os templates: texto no idioma atual. */
+  protected t(texto: Texto): string {
+    return this.idioma.t(texto);
+  }
+
+  protected status(m: Missao): string {
+    return this.t(STATUS[m.status]);
+  }
+
+  protected periodo(e: EntradaDiario): string {
+    const lang = this.idioma.atual();
+    const fmt = (aaaamm: string) => {
+      const [ano, mes] = aaaamm.split('-').map(Number);
+      return `${MESES[lang][mes - 1]}/${ano}`;
+    };
+    if (e.situacao) return this.t(e.situacao);
+    if (!e.inicio) return this.t(e.tipo === 'estudo' ? UI.andamento : UI.paralelo);
+    return `${fmt(e.inicio)} — ${e.fim ? fmt(e.fim) : this.t(UI.atual)}`;
+  }
+
+  protected verVersao(id: string): void {
+    if (id === 'v1') this.store.evento('link:v1');
+  }
+
+  protected async copiarEmail(): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(perfil.contatos.email);
+      this.copiado.set(true);
+      setTimeout(() => this.copiado.set(false), 1800);
+    } catch {
+      /* sem permissão de clipboard: o e-mail continua visível na tela */
+    }
+  }
+}
+__ORBETELLI_FIM_DO_ARQUIVO__
+echo "  ok  apps/web/src/app/pages/rapido/rapido.component.ts"
+mkdir -p "apps/web/src/app/pages/rapido"
+cat > "apps/web/src/app/pages/rapido/rapido.component.html" <<'__ORBETELLI_FIM_DO_ARQUIVO__'
+<div class="pagina">
+  <header class="topo">
+    <a routerLink="/" class="jogar">▶ {{ t(ui.jogar) }}</a>
+    <div class="idioma" role="group" aria-label="Idioma / Language">
+      <button type="button" [class.ativo]="idioma.atual() === 'pt'" (click)="idioma.alternar('pt')">PT</button>
+      <button type="button" [class.ativo]="idioma.atual() === 'en'" (click)="idioma.alternar('en')">EN</button>
+    </div>
+  </header>
+
+  <!-- FICHA -->
+  <section class="ficha">
+    <p class="status"><span class="ponto"></span>{{ t(perfil.disponibilidade) }}</p>
+    <h1>{{ perfil.nomeCompleto }}</h1>
+    <p class="titulo">{{ t(perfil.titulo) }} · {{ perfil.local }}</p>
+    <div class="acoes">
+      <a class="botao" [href]="t(perfil.curriculo)" target="_blank" rel="noopener">{{ t(ui.curriculo) }}</a>
+      <a class="botao fantasma" [href]="perfil.contatos.linkedin" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="botao fantasma" [href]="perfil.contatos.github" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+
+  <!-- SOBRE + STACK -->
+  <section class="bloco duas-colunas">
+    <div>
+      <h2>{{ t(ui.sobre) }}</h2>
+      @for (paragrafo of perfil.resumo; track $index) {
+        <p class="texto">{{ t(paragrafo) }}</p>
+      }
+    </div>
+    <div>
+      <h2>{{ t(ui.stack) }}</h2>
+      <dl class="stack">
+        @for (g of perfil.stack; track g.grupo.pt) {
+          <div>
+            <dt>{{ t(g.grupo) }}</dt>
+            <dd>
+              @for (item of g.itens; track item) {
+                <span class="tag">{{ item }}</span>
+              }
+            </dd>
+          </div>
+        }
+        <div>
+          <dt>{{ t(ui.idiomas) }}</dt>
+          <dd>
+            @for (i of perfil.idiomas; track $index) {
+              <span class="tag">{{ t(i) }}</span>
+            }
+          </dd>
+        </div>
+        <div>
+          <dt>{{ t(ui.certificacoes) }}</dt>
+          <dd>
+            @for (c of perfil.certificacoes; track c) {
+              <span class="tag">{{ c }}</span>
+            }
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- PROJETOS -->
+  <section class="bloco">
+    <div class="cabecalho">
+      <h2>{{ t(ui.missoes) }}</h2>
+      <div class="filtros" role="group">
+        @for (f of filtros; track f) {
+          <button type="button" [class.ativo]="filtro() === f" (click)="filtro.set(f)">{{ t(ui[f]) }}</button>
+        }
+      </div>
+    </div>
+
+    <div class="cards">
+      @for (m of missoesVisiveis(); track m.id) {
+        <article class="card" [class.principal]="m.tipo === 'principal'">
+          <span class="selo" [attr.data-status]="m.status">{{ status(m) }}</span>
+          <h3>{{ m.nome }}</h3>
+          <p>{{ t(m.resumo) }}</p>
+          <ul class="objetivos">
+            @for (o of m.objetivos; track $index) {
+              <li [class.feito]="o.feito">{{ t(o.texto) }}</li>
+            }
+          </ul>
+          <div class="tags">
+            @for (tag of m.tags; track tag) {
+              <span class="tag">{{ tag }}</span>
+            }
+          </div>
+          @if (m.links.site || m.links.codigo) {
+            <div class="links">
+              @if (m.links.site) {
+                <a [href]="m.links.site" target="_blank" rel="noopener">{{ t(ui.site) }}</a>
+              }
+              @if (m.links.codigo) {
+                <a [href]="m.links.codigo" target="_blank" rel="noopener">{{ t(ui.codigo) }}</a>
+              }
+            </div>
+          }
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- DIÁRIO -->
+  <section class="bloco">
+    <h2>{{ t(ui.diario) }}</h2>
+    <ol class="linha">
+      @for (e of diario; track e.id) {
+        <li [attr.data-tipo]="e.tipo">
+          <p class="quando">{{ periodo(e) }} · {{ t(e.local) }}</p>
+          <h3>{{ t(e.cargo) }}</h3>
+          <p class="org">{{ e.organizacao }}</p>
+          @if (t(e.descricao)) {
+            <p class="texto">{{ t(e.descricao) }}</p>
+          }
+        </li>
+      }
+    </ol>
+  </section>
+
+  <!-- CONTATO -->
+  <footer class="bloco contato">
+    <h2>{{ t(ui.contato) }}</h2>
+    <p class="email">
+      <a [href]="'mailto:' + perfil.contatos.email">{{ perfil.contatos.email }}</a>
+      <button type="button" class="copiar" (click)="copiarEmail()">{{ copiado() ? t(ui.copiado) : t(ui.copiar) }}</button>
+    </p>
+    <nav class="versoes" [attr.aria-label]="t(ui.evolucao)">
+      <p class="quando">{{ t(ui.evolucao) }}</p>
+      <ol>
+        @for (v of perfil.versoes; track v.id; let ultima = $last) {
+          <li>
+            @if (ultima) {
+              <strong>{{ v.nome }}</strong> <span class="aqui">● {{ t(ui.voceEsta) }}</span>
+            } @else {
+              <a [href]="v.url" target="_blank" rel="noopener" (click)="verVersao(v.id)">{{ v.nome }}</a>
+            }
+            <span class="desc">{{ t(v.descricao) }}</span>
+          </li>
+        }
+      </ol>
+    </nav>
+    <p class="rodape">© 2026 {{ perfil.nomeCompleto }}</p>
+  </footer>
+</div>
+__ORBETELLI_FIM_DO_ARQUIVO__
+echo "  ok  apps/web/src/app/pages/rapido/rapido.component.html"
+mkdir -p "apps/web/src/app/pages/menu"
+cat > "apps/web/src/app/pages/menu/equipamento.component.ts" <<'__ORBETELLI_FIM_DO_ARQUIVO__'
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { perfil, type Texto } from '@orbetelli-gg/data';
+import { IdiomaService } from '../../core/idioma.service';
+
+/** Nome de "slot" de RPG para cada grupo da stack, na mesma ordem do perfil.json. */
+const SLOTS: Texto[] = [
+  { pt: 'Arma principal', en: 'Main weapon' },
+  { pt: 'Escudo', en: 'Shield' },
+  { pt: 'Armadura', en: 'Armor' },
+  { pt: 'Magia', en: 'Magic' },
+  { pt: 'Acessório', en: 'Accessory' },
+  { pt: 'Item raro', en: 'Rare item' },
+];
+
+@Component({
+  selector: 'app-equipamento',
+  template: `
+    <h1 class="rotulo-pixel titulo">{{ idioma.atual() === 'pt' ? 'Equipamento' : 'Equipment' }}</h1>
+    <div class="grupos">
+      @for (g of perfil.stack; track g.grupo.pt; let i = $index) {
+        <section class="grupo">
+          <p class="slot rotulo-pixel">{{ slot(i) }}</p>
+          <h2>{{ idioma.t(g.grupo) }}</h2>
+          <ul>
+            @for (item of g.itens; track item; let primeiro = $first) {
+              <li [class.equipado]="primeiro">
+                {{ item }}
+                @if (primeiro) {
+                  <span class="e">E</span>
+                }
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    </div>
+    <p class="nota">{{ idioma.atual() === 'pt' ? 'E = equipado (o que mais uso hoje)' : 'E = equipped (what I use most today)' }}</p>
+  `,
+  styles: `
+    .titulo { font-size: 16px; margin: 0 0 20px; }
+    .grupos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: 14px; }
+    .grupo { padding: 14px; background: var(--noite); border: 2px solid var(--linha); }
+    .slot { margin: 0 0 6px; font-size: 9px; color: var(--ouro); }
+    h2 { margin: 0 0 10px; font: 600 20px var(--fonte-jogo); }
+    ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+    li { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; font-size: 17px; border: 2px solid var(--linha); }
+    li.equipado { border-color: var(--violeta); background: #241f3d; }
+    .e { font: 400 9px var(--fonte-pixel); color: var(--noite); background: var(--violeta); padding: 4px 5px; }
+    .nota { margin: 18px 0 0; color: var(--apagado); font-size: 15px; }
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class EquipamentoComponent {
+  protected readonly idioma = inject(IdiomaService);
+  protected readonly perfil = perfil;
+
+  protected slot(i: number): string {
+    return this.idioma.t(SLOTS[i] ?? SLOTS[SLOTS.length - 1]);
+  }
+}
+__ORBETELLI_FIM_DO_ARQUIVO__
+echo "  ok  apps/web/src/app/pages/menu/equipamento.component.ts"
+mkdir -p "apps/web/src/app/pages/menu"
+cat > "apps/web/src/app/pages/menu/status.component.ts" <<'__ORBETELLI_FIM_DO_ARQUIVO__'
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { perfil } from '@orbetelli-gg/data';
+import { IdiomaService } from '../../core/idioma.service';
+
+@Component({
+  selector: 'app-status',
+  template: `
+    <h1 class="rotulo-pixel titulo">Status</h1>
+    <p class="disponivel"><span class="ponto"></span>{{ idioma.t(perfil.disponibilidade) }}</p>
+    <h2>{{ perfil.nomeCompleto }}</h2>
+    <p class="classe">{{ idioma.t(perfil.titulo) }} · {{ perfil.local }}</p>
+    @for (p of perfil.resumo; track $index) {
+      <p class="texto">{{ idioma.t(p) }}</p>
+    }
+    <dl class="extras">
+      <div>
+        <dt class="rotulo-pixel">{{ idioma.atual() === 'pt' ? 'Idiomas' : 'Languages' }}</dt>
+        <dd>
+          @for (i of perfil.idiomas; track $index) {
+            <span>{{ idioma.t(i) }}</span>
+          }
+        </dd>
+      </div>
+      <div>
+        <dt class="rotulo-pixel">{{ idioma.atual() === 'pt' ? 'Certificações' : 'Certifications' }}</dt>
+        <dd>
+          @for (c of perfil.certificacoes; track c) {
+            <span>{{ c }}</span>
+          }
+        </dd>
+      </div>
+    </dl>
+    <div class="contatos">
+      <a class="btn-pixel" [href]="idioma.t(perfil.curriculo)" target="_blank" rel="noopener">
+        {{ idioma.atual() === 'pt' ? 'Currículo' : 'Résumé' }}
+      </a>
+      <a class="btn-pixel fantasma" [href]="perfil.contatos.linkedin" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn-pixel fantasma" [href]="perfil.contatos.github" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  `,
+  styles: `
+    .titulo { font-size: 16px; margin: 0 0 18px; }
+    .disponivel { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: 17px; color: var(--apagado); }
+    .ponto { width: 10px; height: 10px; background: var(--verde); }
+    h2 { margin: 0; font: 400 clamp(18px, 2.4vw, 24px)/1.35 var(--fonte-pixel); }
+    .classe { margin: 8px 0 18px; font-size: 20px; color: var(--ceu); }
+    .texto { margin: 0 0 14px; font-size: 19px; line-height: 1.5; color: #d8d2c2; max-width: 720px; }
+    .extras { margin: 18px 0 0; display: grid; gap: 12px; }
+    .extras dt { font-size: 10px; color: var(--ouro); margin-bottom: 6px; }
+    .extras dd { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+    .extras span { padding: 4px 10px; font-size: 16px; background: var(--noite); border: 2px solid var(--roxo); }
+    .contatos { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class StatusComponent {
+  protected readonly idioma = inject(IdiomaService);
+  protected readonly perfil = perfil;
+}
+__ORBETELLI_FIM_DO_ARQUIVO__
+echo "  ok  apps/web/src/app/pages/menu/status.component.ts"
 mkdir -p "apps/api/src/app/npc"
 cat > "apps/api/src/app/npc/npc.service.ts" <<'__ORBETELLI_FIM_DO_ARQUIVO__'
 import { Injectable, Logger, ServiceUnavailableException } from '@nestjs/common';
@@ -2574,11 +4045,14 @@ function fichaDoRicardo(): string {
     resumo: perfil.resumo.map((p) => p.pt),
     contatos: perfil.contatos,
     stack: perfil.stack.map((g) => ({ grupo: g.grupo.pt, itens: g.itens })),
+    idiomas: perfil.idiomas.map((i) => i.pt),
+    certificacoes: perfil.certificacoes,
+    outrosConhecimentos: perfil.extras,
     experiencia: diario.map((e) => ({
       cargo: e.cargo.pt,
       organizacao: e.organizacao,
       inicio: e.inicio,
-      fim: e.fim ?? 'atual',
+      fim: e.situacao?.pt ?? e.fim ?? 'atual',
       descricao: e.descricao.pt,
       tags: e.tags,
     })),
@@ -2674,10 +4148,10 @@ __ORBETELLI_FIM_DO_ARQUIVO__
 echo "  ok  apps/api/src/app/npc/npc.service.ts"
 echo ""
 echo "Conferindo (todos precisam ser maiores que 0):"
-echo "  pets (montarPet):         $(grep -c montarPet libs/data/src/lib/avatar.ts)"
-echo "  passos (quadrosDeCaminhada): $(grep -c quadrosDeCaminhada apps/web/src/app/jogo/motor.ts)"
-echo "  pet no motor:             $(grep -c atualizarPet apps/web/src/app/jogo/motor.ts)"
-echo "  pet na tela de visual:    $(grep -c PETS apps/web/src/app/pages/visual/visual.component.ts)"
-echo "  rota /visual:             $(grep -c visual apps/web/src/app/app.routes.ts)"
+echo "  Shiny no mapa:        $(grep -c shiny apps/web/src/app/jogo/mapa-dados.ts)"
+echo "  aranha na camiseta:   $(grep -c aranha libs/data/src/lib/sprites.ts)"
+echo "  calça preta:          $(grep -c 'calça preta' libs/data/src/lib/sprites.ts)"
+echo "  Flash Courier:        $(grep -c 'Flash Courier' libs/data/src/lib/diario.json)"
+echo "  Guia sabe idiomas:    $(grep -c idiomas apps/api/src/app/npc/npc.service.ts)"
 echo ""
-echo "Pronto! Recarregue o navegador (o nx serve web recompila sozinho)."
+echo "Pronto! Recarregue o navegador e reinicie a API (Ctrl+C e npx nx serve api) para o Guia aprender o currículo novo."

@@ -12,6 +12,24 @@ import { IdiomaService } from '../../core/idioma.service';
     @for (p of perfil.resumo; track $index) {
       <p class="texto">{{ idioma.t(p) }}</p>
     }
+    <dl class="extras">
+      <div>
+        <dt class="rotulo-pixel">{{ idioma.atual() === 'pt' ? 'Idiomas' : 'Languages' }}</dt>
+        <dd>
+          @for (i of perfil.idiomas; track $index) {
+            <span>{{ idioma.t(i) }}</span>
+          }
+        </dd>
+      </div>
+      <div>
+        <dt class="rotulo-pixel">{{ idioma.atual() === 'pt' ? 'Certificações' : 'Certifications' }}</dt>
+        <dd>
+          @for (c of perfil.certificacoes; track c) {
+            <span>{{ c }}</span>
+          }
+        </dd>
+      </div>
+    </dl>
     <div class="contatos">
       <a class="btn-pixel" [href]="idioma.t(perfil.curriculo)" target="_blank" rel="noopener">
         {{ idioma.atual() === 'pt' ? 'Currículo' : 'Résumé' }}
@@ -27,6 +45,10 @@ import { IdiomaService } from '../../core/idioma.service';
     h2 { margin: 0; font: 400 clamp(18px, 2.4vw, 24px)/1.35 var(--fonte-pixel); }
     .classe { margin: 8px 0 18px; font-size: 20px; color: var(--ceu); }
     .texto { margin: 0 0 14px; font-size: 19px; line-height: 1.5; color: #d8d2c2; max-width: 720px; }
+    .extras { margin: 18px 0 0; display: grid; gap: 12px; }
+    .extras dt { font-size: 10px; color: var(--ouro); margin-bottom: 6px; }
+    .extras dd { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+    .extras span { padding: 4px 10px; font-size: 16px; background: var(--noite); border: 2px solid var(--roxo); }
     .contatos { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

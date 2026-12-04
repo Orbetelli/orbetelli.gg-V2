@@ -8,6 +8,7 @@ const SLOTS: Texto[] = [
   { pt: 'Escudo', en: 'Shield' },
   { pt: 'Armadura', en: 'Armor' },
   { pt: 'Magia', en: 'Magic' },
+  { pt: 'Acessório', en: 'Accessory' },
   { pt: 'Item raro', en: 'Rare item' },
 ];
 

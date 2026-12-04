@@ -40,6 +40,22 @@
             </dd>
           </div>
         }
+        <div>
+          <dt>{{ t(ui.idiomas) }}</dt>
+          <dd>
+            @for (i of perfil.idiomas; track $index) {
+              <span class="tag">{{ t(i) }}</span>
+            }
+          </dd>
+        </div>
+        <div>
+          <dt>{{ t(ui.certificacoes) }}</dt>
+          <dd>
+            @for (c of perfil.certificacoes; track c) {
+              <span class="tag">{{ c }}</span>
+            }
+          </dd>
+        </div>
       </dl>
     </div>
   </section>

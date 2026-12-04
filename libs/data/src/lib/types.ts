@@ -24,6 +24,10 @@ export interface Perfil {
   /** Arquivos em apps/web/public/cv/ */
   curriculo: Texto;
   stack: GrupoStack[];
+  idiomas: Texto[];
+  certificacoes: string[];
+  /** Outros conhecimentos (só o Guia usa, para responder perguntas). */
+  extras: string[];
   /** Versões do portfólio, da mais antiga para a atual */
   versoes: Versao[];
 }
@@ -71,6 +75,8 @@ export interface EntradaDiario {
   inicio: string | null;
   /** 'AAAA-MM' ou null quando é atual */
   fim: string | null;
+  /** Rótulo no lugar das datas (ex.: "cursando", "concluído"). */
+  situacao?: Texto;
   local: Texto;
   descricao: Texto;
   tags: string[];

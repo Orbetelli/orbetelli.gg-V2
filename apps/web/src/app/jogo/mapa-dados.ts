@@ -3,6 +3,7 @@ import {
   NPC_DOUTORA,
   NPC_FERREIRA,
   GATO_DA_VILA,
+  SHINY,
   NPC_TAVERNEIRA,
   spriteGuia,
   spriteRicardo,
@@ -49,7 +50,7 @@ export function porta(l: Lugar): { x: number; y: number } {
   return { x: l.x + Math.floor(l.w / 2), y: l.y + l.h - 1 };
 }
 
-export type NpcId = 'guia' | 'ricardo' | 'ferreira' | 'bibliotecaria' | 'doutora' | 'taverneira' | 'gato';
+export type NpcId = 'guia' | 'ricardo' | 'shiny' | 'ferreira' | 'bibliotecaria' | 'doutora' | 'taverneira' | 'gato';
 
 export interface Npc {
   id: NpcId;
@@ -65,11 +66,14 @@ export interface Npc {
   quadros?: SpriteDef[];
   /** O desenho original olha para a esquerda (animais). */
   olhaEsquerda?: boolean;
+  /** Em vez de passear sozinho, acompanha outro morador (ex.: a Shiny segue o Ricardo). */
+  segue?: NpcId;
 }
 
 export const NPCS: Npc[] = [
   { id: 'guia', nome: { pt: 'Guia da Vila', en: 'Village Guide' }, x: 15, y: 10, raio: 0, dialogo: 'guia-mapa', sprite: spriteGuia },
   { id: 'ricardo', nome: { pt: 'Ricardo', en: 'Ricardo' }, x: 4, y: 11, raio: 2, dialogo: 'ricardo', sprite: spriteRicardo },
+  { id: 'shiny', nome: { pt: 'Shiny', en: 'Shiny' }, x: 3, y: 11, raio: 0, dialogo: 'shiny', sprite: SHINY[0], quadros: SHINY, olhaEsquerda: true, segue: 'ricardo' },
   { id: 'ferreira', nome: { pt: 'Ferreira', en: 'Blacksmith' }, x: 20, y: 10, raio: 2, dialogo: 'ferreira', sprite: NPC_FERREIRA },
   { id: 'bibliotecaria', nome: { pt: 'Bibliotecária', en: 'Librarian' }, x: 35, y: 10, raio: 2, dialogo: 'bibliotecaria', sprite: NPC_BIBLIOTECARIA },
   { id: 'doutora', nome: { pt: 'Doutora', en: 'Doctor' }, x: 7, y: 18, raio: 2, dialogo: 'doutora', sprite: NPC_DOUTORA },

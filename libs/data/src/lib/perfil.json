@@ -2,8 +2,8 @@
   "nome": "Ricardo",
   "nomeCompleto": "Ricardo Orbetelli de Freitas",
   "titulo": {
-    "pt": "Full Stack Developer",
-    "en": "Full Stack Developer"
+    "pt": "Desenvolvedor Full Stack Júnior",
+    "en": "Junior Full Stack Developer"
   },
   "classe": {
     "pt": "Full Stack · Nível 3 (anos de TI)",
@@ -16,12 +16,16 @@
   },
   "resumo": [
     {
-      "pt": "Angular e NestJS no dia a dia, com raízes em suporte e implantação de sistemas de saúde. Comecei na Mobilemed (telerradiologia) cuidando de servidores Linux, SQL Server, Oracle, PostgreSQL e integrações DICOM/PACS/RIS — e foi ali que comecei a programar as ferramentas que faltavam para o time.",
-      "en": "Angular and NestJS day to day, with roots in healthcare systems support and implementation. I started at Mobilemed (teleradiology) handling Linux servers, SQL Server, Oracle, PostgreSQL and DICOM/PACS/RIS integrations — which is where I started coding the tools the team was missing."
+      "pt": "Desenvolvedor Full Stack Júnior com experiência em Angular, NestJS, Node.js, TypeScript e Supabase/PostgreSQL, incluindo autenticação JWT, RBAC, APIs REST e integração com IA (Groq API).",
+      "en": "Junior Full Stack Developer with experience in Angular, NestJS, Node.js, TypeScript and Supabase/PostgreSQL, including JWT authentication, RBAC, REST APIs and AI integration (Groq API)."
     },
     {
-      "pt": "Hoje sou Analista de Implantação de Sistemas na One Laudos, onde criei o Onelaudos Tools e um sistema de atendimento próprio. Também sou cofundador do CondoTrack, SaaS de condomínios em produção, e curso Análise e Desenvolvimento de Sistemas na Cruzeiro do Sul.",
-      "en": "Today I'm a Systems Implementation Analyst at One Laudos, where I built Onelaudos Tools and an in-house support system. I'm also co-founder of CondoTrack, a condominium SaaS in production, and I study Systems Analysis & Development at Cruzeiro do Sul."
+      "pt": "Há mais de 3 anos trabalho com implantação e suporte de sistemas de saúde (DICOM, PACS, RIS, Worklist), bancos Oracle e SQL Server e servidores Linux — e foi ali que comecei a programar as ferramentas que faltavam para o time.",
+      "en": "For over 3 years I've worked on implementing and supporting healthcare systems (DICOM, PACS, RIS, Worklist), Oracle and SQL Server databases and Linux servers — which is where I started coding the tools the team was missing."
+    },
+    {
+      "pt": "Sou cofundador do CondoTrack, plataforma de gestão condominial em produção, e curso Análise e Desenvolvimento de Sistemas na Cruzeiro do Sul.",
+      "en": "I'm co-founder of CondoTrack, a condominium management platform in production, and I'm studying Systems Analysis & Development at Cruzeiro do Sul."
     }
   ],
   "contatos": {
@@ -40,11 +44,12 @@
         "en": "Front-end"
       },
       "itens": [
-        "Angular",
+        "Angular (19/21)",
         "TypeScript",
-        "React",
-        "HTML/CSS/JS",
-        "Tailwind"
+        "Angular Signals",
+        "JavaScript (ES6+)",
+        "HTML5 / CSS3",
+        "React (pessoal)"
       ]
     },
     {
@@ -55,48 +60,65 @@
       "itens": [
         "NestJS",
         "Node.js",
+        "API REST",
+        "JWT / RBAC",
+        "Swagger",
         "C# / .NET",
-        "FastAPI (estudando)",
-        "Nx"
+        "FastAPI (pessoal)"
       ]
     },
     {
       "grupo": {
-        "pt": "Dados",
-        "en": "Data"
+        "pt": "Banco de dados",
+        "en": "Databases"
       },
       "itens": [
         "PostgreSQL",
-        "Supabase",
-        "Neon",
+        "Supabase (RLS, Edge Functions)",
         "SQL Server",
-        "Oracle"
+        "Oracle",
+        "Firebird"
       ]
     },
     {
       "grupo": {
-        "pt": "IA e infra",
-        "en": "AI & infra"
+        "pt": "IA e integrações",
+        "en": "AI & integrations"
       },
       "itens": [
-        "Groq API",
-        "Vercel",
-        "Render",
-        "Linux",
-        "AWS Cognito"
+        "Groq API (LLM, SSE)",
+        "Function calling",
+        "Gemini API",
+        "AWS Cognito (OAuth2/OIDC)",
+        "APIs de terceiros"
       ]
     },
     {
       "grupo": {
-        "pt": "Saúde",
-        "en": "Healthcare"
+        "pt": "Infra e ferramentas",
+        "en": "Infra & tools"
+      },
+      "itens": [
+        "Linux (Debian, Ubuntu, AlmaLinux)",
+        "Git / GitHub",
+        "Nx monorepo",
+        "Vercel / Render",
+        "GitHub Pages",
+        "Wireshark",
+        "Bitrix24"
+      ]
+    },
+    {
+      "grupo": {
+        "pt": "Saúde / imagem médica",
+        "en": "Healthcare / medical imaging"
       },
       "itens": [
         "DICOM",
         "PACS",
         "RIS",
         "Worklist",
-        "Telerradiologia"
+        "Roteamento DICOM"
       ]
     }
   ],
@@ -119,5 +141,35 @@
         "en": "Angular + NestJS · JRPG with a living world and an AI NPC"
       }
     }
+  ],
+  "idiomas": [
+    {
+      "pt": "Português: nativo",
+      "en": "Portuguese: native"
+    },
+    {
+      "pt": "Inglês: intermediário",
+      "en": "English: intermediate"
+    },
+    {
+      "pt": "Espanhol: básico",
+      "en": "Spanish: basic"
+    }
+  ],
+  "certificacoes": [
+    "Python",
+    "Linux"
+  ],
+  "extras": [
+    "Node.js com Express (CRUD de API REST, faculdade)",
+    "Java (fundamentos, faculdade)",
+    "Python (faculdade)",
+    "Scrum e metodologias ágeis (faculdade)",
+    "UML (faculdade)",
+    "Desenvolvimento mobile: Android e Flutter (faculdade)",
+    "Engenharia de prompt",
+    "React Native (esqueleto de app do CondoTrack com QR code)",
+    "Análise de tráfego HTTP",
+    "Gestão de servidor Minecraft e modding"
   ]
 }

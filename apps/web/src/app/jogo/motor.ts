@@ -332,7 +332,7 @@ export class Motor {
     const sobrepoe = (ax: number, ay: number, aw: number, ah: number) =>
       x < ax + aw && x + w > ax && y < ay + ah && y + h > ay;
     for (const m of this.moradores) {
-      if (m === quem) continue;
+      if (m === quem || m.npc.segue) continue; // quem acompanha alguém não bloqueia ninguém
       if (sobrepoe(m.fx - PE_NPC.w / 2, m.fy - PE_NPC.h, PE_NPC.w, PE_NPC.h)) return false;
     }
     if (quem && sobrepoe(this.x + PE.x, this.y + PE.y, PE.w, PE.h)) return false;
@@ -384,11 +384,37 @@ export class Motor {
     if (Math.abs(dx) > 0.5) p.esquerda = dx < 0;
   }
 
+  /** Fica um pouco atrás do morador que acompanha (sem colisão, como o pet do jogador). */
+  private acompanhar(m: Morador, dt: number): void {
+    const dono = this.moradores.find((x) => x.npc.id === m.npc.segue);
+    if (!dono) return;
+    const alvoX = dono.fx + (dono.esquerda ? 12 : -12);
+    const alvoY = dono.fy + 1;
+    const dx = alvoX - m.fx;
+    const dy = alvoY - m.fy;
+    const dist = Math.hypot(dx, dy);
+    if (dist < 3) {
+      m.andando = false;
+      m.esquerda = dono.esquerda;
+      return;
+    }
+    const passo = Math.min(dist, Math.max(VELOCIDADE_NPC * 1.3, dist * 3) * dt);
+    m.fx += (dx / dist) * passo;
+    m.fy += (dy / dist) * passo;
+    m.andando = true;
+    m.passo += dt;
+    if (Math.abs(dx) > 0.5) m.esquerda = dx < 0;
+  }
+
   /** Moradores passeiam perto de casa; param e olham para o jogador quando ele chega perto. */
   private atualizarMoradores(dt: number): void {
     const jx = this.x + PE.x + PE.w / 2;
     for (const m of this.moradores) {
       const conversando = this.alvo?.tipo === 'npc' && this.alvo.npc.id === m.npc.id;
+      if (m.npc.segue && !conversando) {
+        this.acompanhar(m, dt);
+        continue;
+      }
       if (conversando || m.npc.raio === 0 || this.reduzido) {
         m.andando = false;
         m.destino = null;

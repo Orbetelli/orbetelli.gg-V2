@@ -146,5 +146,19 @@
         "en": "(The cat accepted the pet. It seems to approve of your look.)"
       }
     ]
+  },
+  {
+    "id": "shiny",
+    "npc": "Shiny",
+    "falas": [
+      {
+        "pt": "Au au!",
+        "en": "Woof woof!"
+      },
+      {
+        "pt": "(A Shiny abana o rabo e cheira seu sapato. Ela é a cachorrinha do Ricardo e nunca sai do lado dele.)",
+        "en": "(Shiny wags her tail and sniffs your shoe. She's Ricardo's little dog and never leaves his side.)"
+      }
+    ]
   }
 ]
