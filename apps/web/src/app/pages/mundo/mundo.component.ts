@@ -97,7 +97,7 @@ type Painel = 'nenhum' | 'dialogo' | 'conversa' | 'conquistas' | 'pergaminho';
               : 'Thanks for exploring the whole realm, ' + (store.visitante() ?? 'traveler') + "! Inside is Ricardo's full résumé. If you enjoyed the journey, he'd love to talk." }}
           </p>
           <div class="acoes">
-            <a class="btn-pixel" [href]="idioma.t(perfil.curriculo)" target="_blank" rel="noopener">{{ pt() ? 'Abrir currículo' : 'Open résumé' }}</a>
+            <a class="btn-pixel" [href]="idioma.t(perfil.curriculo)" download>{{ pt() ? 'Baixar currículo' : 'Download résumé' }}</a>
             <a class="btn-pixel fantasma" routerLink="/menu/salvar">{{ pt() ? 'Falar com o Ricardo' : 'Talk to Ricardo' }}</a>
             <button type="button" class="btn-pixel fantasma" (click)="fechar()">{{ pt() ? 'Fechar' : 'Close' }}</button>
           </div>

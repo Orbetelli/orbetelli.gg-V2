@@ -16,7 +16,7 @@ export const spriteRicardo: SpriteDef = {
     M: '#b36b4f', // boca
     C: '#efe4c8', // moletom (luar)
     L: '#1b1d33', // a aranha estampada na camiseta
-    P: '#22222b', // calça preta
+    P: '#3f5f8f', // calça cinza
     B: '#15151f', // tênis
   },
   pixels: [

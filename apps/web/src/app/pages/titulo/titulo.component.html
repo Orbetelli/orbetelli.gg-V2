@@ -44,7 +44,7 @@
             <span class="seta" aria-hidden="true">▶</span>{{ t(o.rotulo) }}
           </a>
         } @else {
-          <a #opcao [href]="o.href" target="_blank" rel="noopener" [class.ativa]="selecionada() === i" (focus)="selecionada.set(i)" (mouseenter)="focar(i)">
+          <a #opcao [href]="o.href" download [class.ativa]="selecionada() === i" (focus)="selecionada.set(i)" (mouseenter)="focar(i)">
             <span class="seta" aria-hidden="true">▶</span>{{ t(o.rotulo) }}
           </a>
         }

@@ -13,7 +13,7 @@
     <h1>{{ perfil.nomeCompleto }}</h1>
     <p class="titulo">{{ t(perfil.titulo) }} · {{ perfil.local }}</p>
     <div class="acoes">
-      <a class="botao" [href]="t(perfil.curriculo)" target="_blank" rel="noopener">{{ t(ui.curriculo) }}</a>
+      <a class="botao" [href]="t(perfil.curriculo)" download>{{ t(ui.curriculo) }}</a>
       <a class="botao fantasma" [href]="perfil.contatos.linkedin" target="_blank" rel="noopener">LinkedIn</a>
       <a class="botao fantasma" [href]="perfil.contatos.github" target="_blank" rel="noopener">GitHub</a>
     </div>

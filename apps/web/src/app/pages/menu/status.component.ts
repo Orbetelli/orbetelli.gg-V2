@@ -31,7 +31,7 @@ import { IdiomaService } from '../../core/idioma.service';
       </div>
     </dl>
     <div class="contatos">
-      <a class="btn-pixel" [href]="idioma.t(perfil.curriculo)" target="_blank" rel="noopener">
+      <a class="btn-pixel" [href]="idioma.t(perfil.curriculo)" download>
         {{ idioma.atual() === 'pt' ? 'Currículo' : 'Résumé' }}
       </a>
       <a class="btn-pixel fantasma" [href]="perfil.contatos.linkedin" target="_blank" rel="noopener">LinkedIn</a>
